@@ -1,13 +1,15 @@
+'use client';
+
 import { type ReactNode } from 'react';
 import { useState, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 import Card from './Card';
 import Carousel from './Carousel';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
 import { Itchio } from './ProjectCard';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 
 //icons
@@ -97,7 +99,11 @@ export default function ArtCard({
 
   const heading = to ? (
     // inline styles because the global `a` styles in index.css override tailwind classes
-    <Link to={to} style={{ color: 'inherit', fontWeight: 'inherit', textDecoration: 'none' }}>
+    <Link
+      href={to}
+      scroll={false}
+      style={{ color: 'inherit', fontWeight: 'inherit', textDecoration: 'none' }}
+    >
       {title} <FaLink className="text-midtone inline h-4 w-4" aria-hidden />
     </Link>
   ) : (
@@ -235,7 +241,7 @@ export default function ArtCard({
             <h2 className="mb-2 hidden shrink-0 truncate text-balance wrap-anywhere md:block">
               {heading}
             </h2>
-            <p className="mb-4 min-h-12 shrink-0 place-content-center">{children}</p>
+            <div className="mb-4 min-h-12 shrink-0 place-content-center">{children}</div>
 
             <div className="flex flex-col sm:flex-row md:flex-col">
               <div className="flex-1">
@@ -262,7 +268,7 @@ export default function ArtCard({
               <div className="">
                 {links.map((link, index) => (
                   <div className="text-center" key={index}>
-                    <Link to={link[0].toString()} replace target="_blank">
+                    <Link href={link[0].toString()} replace target="_blank">
                       <button>{link[1].toString()}</button>
                     </Link>
                   </div>

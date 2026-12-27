@@ -1,6 +1,8 @@
+'use client';
+
 import { useState, useContext } from 'react';
 import Imag from './Imag';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 import asset from '../asset';
 

@@ -1,22 +1,21 @@
+'use client';
+
 import { useState, useRef, useEffect } from 'react';
 
 import Base from '../Base';
 import Card from '../components/Card';
 import HeaderGraphic from '../components/HeaderGraphic';
-import { scrollContainerRef } from '../App';
+import { scrollContainerRef } from '../AppShell';
 
 import NoiseGrad from '../components/NoiseGrad';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import asset from '../asset';
-import usePageTitle from '../usePageTitle';
 import { Howl } from 'howler';
 
 const clickSfx = new Howl({ src: [asset('/assets/sfx/click.ogg')] });
 const sayHiSfx = new Howl({ src: [asset('/assets/sfx/sayHi.mp3')], loop: true });
 
 export default function Home() {
-  usePageTitle();
-
   const [hover, setHover] = useState(false);
   const gifRef = useRef<HTMLVideoElement>(null);
   const waveRef = useRef<HTMLVideoElement>(null);
@@ -58,7 +57,7 @@ export default function Home() {
 
   function actionButton({ to, desc }: { to: string; desc: string }) {
     return (
-      <Link to={to} onClick={() => clickSfx.play()}>
+      <Link href={to} onClick={() => clickSfx.play()}>
         <button className="w-90">{desc}</button>
       </Link>
     );
@@ -114,21 +113,21 @@ export default function Home() {
         <ul>
           <li>
             creating animations, devlogs and video essays for my{' '}
-            <Link to="https://www.youtube.com/@SPICYham/videos" target="_blank">
+            <Link href="https://www.youtube.com/@SPICYham/videos" target="_blank">
               youtube channel
             </Link>{' '}
             with over <strong> 108,000 subscribers</strong>
           </li>
           <li>
             developing{' '}
-            <Link to="https://sp1cyham.itch.io/humptys-rise" target="_blank">
+            <Link href="https://sp1cyham.itch.io/humptys-rise" target="_blank">
               Humpty's Rise,
             </Link>{' '}
             a dungeon-crawler with <strong>procedural gen, balatro-style upgrades</strong> using
             unity
           </li>
           <li>
-            competing in lots of <Link to="/coding">hackathons and game jams!</Link>
+            competing in lots of <Link href="/coding">hackathons and game jams!</Link>
           </li>
           <br />
           <br />

@@ -1,15 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { useParams } from 'react-router-dom';
 import Base from '../Base';
-import { scrollContainerRef } from '../App';
 
 import HeaderGraphic from '../components/HeaderGraphic';
 import Category from '../components/CategoryCard';
 import ArtCard from '../components/ArtCard';
 import BackLink from '../components/BackLink';
 import MusicPlayer from '../components/MusicPlayer';
-import NotFound from './NotFound';
-import usePageTitle from '../usePageTitle';
+import { ScrollHere, ScrollToTop } from '../components/Scroll';
 
 import { artCategories, type ArtCategory } from '../data/art';
 
@@ -42,32 +38,16 @@ function CategorySection({ category }: { category: ArtCategory }) {
 // /art             category grid
 // /art/<category>  grid + everything in that category
 // /art/<project>   just that project
-export default function Art() {
-  const { slug } = useParams();
-  const categoryRef = useRef<HTMLDivElement>(null);
-
+export default function Art({ slug }: { slug?: string }) {
   const category = artCategories.find((c) => c.slug === slug);
   const parent = artCategories.find((c) => c.projects.some((p) => p.slug === slug));
   const project = parent?.projects.find((p) => p.slug === slug);
-
-  usePageTitle(project?.title ?? category?.tile.title ?? (slug ? 'page not found' : 'art'));
-
-  const showCategory = category !== undefined;
-  const showProject = project !== undefined;
-  useEffect(() => {
-    if (showCategory) {
-      categoryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (showProject) {
-      scrollContainerRef.current?.scrollTo({ top: 0 });
-    }
-  }, [slug, showCategory, showProject]);
-
-  if (slug && !category && !project) return <NotFound />;
 
   if (parent && project) {
     const { slug: projectSlug, ...card } = project;
     return (
       <>
+        <ScrollToTop key={`scroll-${projectSlug}`} />
         <HeaderGraphic title="ART N' STUFF" finalMult={0.83} />
         <Base>
           <BackLink to={`/art/${parent.slug}`} text={`< more ${parent.tile.title}`} />
@@ -89,7 +69,11 @@ export default function Art() {
           />
         </div>
 
-        <div className="h-20" ref={categoryRef}></div>
+        {category ? (
+          <ScrollHere key={`scroll-${category.slug}`} className="h-20" />
+        ) : (
+          <div className="h-20"></div>
+        )}
 
         {category && <CategorySection key={category.slug} category={category} />}
       </Base>

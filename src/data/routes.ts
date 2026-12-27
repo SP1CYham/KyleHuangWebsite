@@ -2,14 +2,19 @@ import { isValidElement, type ReactNode } from 'react';
 
 import { artCategories, type ArtProject } from './art';
 import { codingProjects, otherCodingProjects } from './coding';
-import { pageTitle } from '../usePageTitle';
 
 // what shows up when a page is linked on discord, twitter, google, etc
-interface Page {
+export interface Page {
   path: string;
   title: string;
   description: string;
   image: string; // path in /public, or a full URL
+}
+
+const SITE_TITLE = "Kyle Huang's Website";
+
+export function pageTitle(title?: string) {
+  return title ? `${title} | Kyle Huang` : SITE_TITLE;
 }
 
 const HOME_DESCRIPTION =
@@ -46,8 +51,8 @@ function artPage(base: string, project: ArtProject, fallback: { text: string; im
   };
 }
 
-// every page that gets its own file in the build (see scripts/static-routes.mjs).
-// projects are picked up automatically; add new top-level pages here and in App.tsx
+// the title and link preview of every page (see metadata.ts).
+// projects are picked up automatically; add new top-level pages here and in app/
 export const pages: Page[] = [
   { path: '/', title: pageTitle(), description: HOME_DESCRIPTION, image: HOME_IMAGE },
   {

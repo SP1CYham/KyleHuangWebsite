@@ -1,8 +1,9 @@
+'use client';
+
 import Base from '../Base';
 import HeaderGraphic from '../components/HeaderGraphic';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import asset from '../asset';
-import usePageTitle from '../usePageTitle';
 import { Howl } from 'howler';
 
 const clickSfx = new Howl({
@@ -10,8 +11,6 @@ const clickSfx = new Howl({
 });
 
 export default function About() {
-  usePageTitle('about');
-
   return (
     <>
       <HeaderGraphic title="ABOUT ME" finalMult={1.02} />
@@ -50,18 +49,18 @@ export default function About() {
               </ul>
               <br />
               feel free to reach out through{' '}
-              <Link to="https://discord.gg/MD26m85Qq5" target="_blank">
+              <Link href="https://discord.gg/MD26m85Qq5" target="_blank">
                 discord
               </Link>{' '}
               or email{' '}
-              <Link to="mailto:huangkyle08@gmail.com?subject=Message%20From%20Your%20Website!&body=I%20saw%20your%20website,%20it's%20really%20cool%20and%20you're%20so%20cool%20and%20handsome.">
+              <Link href="mailto:huangkyle08@gmail.com?subject=Message%20From%20Your%20Website!&body=I%20saw%20your%20website,%20it's%20really%20cool%20and%20you're%20so%20cool%20and%20handsome.">
                 {'huangkyle08[at]gmail.com'}
               </Link>
               !
             </div>
           </div>
         </div>
-        <Link to="/resume" onClick={() => clickSfx.play()}>
+        <Link href="/resume" onClick={() => clickSfx.play()}>
           <button className="w-full">R E S U M E</button>
         </Link>
       </Base>

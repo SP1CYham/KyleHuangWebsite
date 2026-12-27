@@ -1,10 +1,12 @@
+'use client';
+
 import { useState, useRef, useEffect, useMemo, useContext } from 'react';
 import { FaPlay, FaPause } from 'react-icons/fa6';
 
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
 
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 
 export interface MusicPlayerProps {
   title?: string;
@@ -19,6 +21,15 @@ function formatTime(t: number) {
   const m = Math.floor(t / 60);
   const s = Math.floor(t % 60);
   return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+// 0–1, always the same for the same track and bar
+function pseudoRandom(seed: string, index: number) {
+  let h = 2166136261;
+  for (const char of `${seed}:${index}`) h = Math.imul(h ^ char.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
 }
 
 export default function MusicPlayer({
@@ -38,10 +49,11 @@ export default function MusicPlayer({
   const { mobile, muted, darkMode } = useContext(AppContext)!;
   const waveBars = mobile ? Math.round(bars / 2.5) : bars;
 
-  // stable fake waveform: heights in 0.15–1, only regenerated if the bar count changes
+  // stable fake waveform: heights in 0.15–1, only regenerated if the bar count changes.
+  // not Math.random(), since the built page and the browser have to draw the same bars
   const waveform = useMemo(
-    () => Array.from({ length: waveBars }, () => 0.15 + Math.random() * 0.85),
-    [waveBars],
+    () => Array.from({ length: waveBars }, (_, i) => 0.15 + pseudoRandom(title, i) * 0.85),
+    [title, waveBars],
   );
 
   const progress = total > 0 ? Math.min(current / total, 1) : 0;

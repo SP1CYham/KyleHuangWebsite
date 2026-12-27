@@ -1,7 +1,10 @@
-import { useRef, useState, useEffect } from 'react';
+'use client';
+
+import { useContext, useRef, useState, useEffect } from 'react';
 
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
+import { AppContext } from '../AppShell';
 
 export default function HeaderGraphic({
   height = 300,
@@ -34,7 +37,9 @@ export default function HeaderGraphic({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scaleX, setScaleX] = useState(scaleXBase);
-  const [smallScreenMult, setSmallScreenMult] = useState(window.innerWidth > 768 ? 0 : 1);
+
+  const { mobile } = useContext(AppContext)!;
+  const smallScreenMult = mobile ? 1 : 0;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -46,8 +51,6 @@ export default function HeaderGraphic({
       const raw = scaleXBase + (width / 100) * scaleXMultiplier;
       const clamped = Math.min(scaleXMax, Math.max(scaleXMin, raw));
       setScaleX(clamped);
-
-      setSmallScreenMult(window.innerWidth > 768 ? 0 : 1);
     });
 
     console.log('Container width observed by header graphic: ' + title);

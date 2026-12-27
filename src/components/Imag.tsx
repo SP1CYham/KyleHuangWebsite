@@ -1,3 +1,5 @@
+'use client';
+
 import { useOverlay } from './ImagOverlay';
 
 export default function Imag({

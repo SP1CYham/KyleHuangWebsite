@@ -1,8 +1,9 @@
+'use client';
+
 import { useContext, useState, useEffect } from 'react';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import NoiseGrad from '../components/NoiseGrad';
 import asset from '../asset';
-import usePageTitle from '../usePageTitle';
 import { useOverlay } from '../components/ImagOverlay';
 import { Howl } from 'howler';
 
@@ -29,8 +30,6 @@ const flashSfx = new Howl({
 });
 
 export default function LightMode() {
-  usePageTitle('light mode');
-
   const { darkMode, toggleDarkMode, mobile, machine, toggleMachine } = useContext(AppContext)!;
 
   const [progress, setProgress] = useState(darkMode ? 0 : 1);

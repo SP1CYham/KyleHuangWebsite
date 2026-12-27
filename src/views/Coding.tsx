@@ -1,6 +1,4 @@
-import { useEffect } from 'react';
-import { scrollContainerRef } from '../App';
-import { Link, useParams } from 'react-router-dom';
+import Link from 'next/link';
 
 import HeaderGraphic from '../components/HeaderGraphic';
 import Base from '../Base';
@@ -8,8 +6,7 @@ import Category from '../components/CategoryCard';
 import ProjectCard from '../components/ProjectCard';
 import ArtCard from '../components/ArtCard';
 import BackLink from '../components/BackLink';
-import NotFound from './NotFound';
-import usePageTitle from '../usePageTitle';
+import { ScrollToTop } from '../components/Scroll';
 
 import { codingProjects, otherCodingProjects } from '../data/coding';
 
@@ -24,14 +21,7 @@ const tiles = [
   },
 ];
 
-function titleFor(slug?: string) {
-  if (!slug) return 'coding';
-  if (slug === 'other') return 'other projects';
-  const project = [...codingProjects, ...otherCodingProjects].find((p) => p.slug === slug);
-  return project?.title ?? 'page not found';
-}
-
-// the part above the project grid. null means there's no such project
+// the part above the project grid
 function openProject(slug?: string) {
   if (!slug) return <HeaderGraphic title="CODING" finalMult={1.37} />;
 
@@ -62,37 +52,28 @@ function openProject(slug?: string) {
   return null;
 }
 
-export default function Coding() {
-  const { slug } = useParams();
-  usePageTitle(titleFor(slug));
-
-  useEffect(() => {
-    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [slug]);
-
-  const opened = openProject(slug);
-  if (!opened) return <NotFound />;
-
+export default function Coding({ slug }: { slug?: string }) {
   return (
     <>
-      {opened}
+      <ScrollToTop key={`scroll-${slug}`} smooth />
+      {openProject(slug)}
       <Base className="text-center">
         <p className="my-3 wrap-normal">
           check out some of the projects i've made! <br /> <br />
           you can find most of my work on{' '}
-          <Link to="https://github.com/SP1CYham" target="_blank">
+          <Link href="https://github.com/SP1CYham" target="_blank">
             github
           </Link>
           ,
           <br />
           some of my video games on{' '}
-          <Link to="https://sp1cyham.itch.io" target="_blank">
+          <Link href="https://sp1cyham.itch.io" target="_blank">
             itch.io
           </Link>
           ,
           <br />
           and my hackathon projects on{' '}
-          <Link to="https://devpost.com/kylehuang1107" target="_blank">
+          <Link href="https://devpost.com/kylehuang1107" target="_blank">
             devpost!
           </Link>
           <br />

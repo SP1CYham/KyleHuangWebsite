@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 import { type ArtCardProps } from '../components/ArtCard';
 import { type MusicPlayerProps } from '../components/MusicPlayer';
@@ -34,7 +34,7 @@ export const artCategories: ArtCategory[] = [
     intro: (
       <>
         moving pictures! animations are my main artform. <br /> you can find most of these on my{' '}
-        <Link to="https://www.youtube.com/@SPICYham" target="_blank">
+        <Link href="https://www.youtube.com/@SPICYham" target="_blank">
           youtube channel.
         </Link>{' '}
       </>
@@ -77,7 +77,7 @@ export const artCategories: ArtCategory[] = [
             <br />
             <br />
             This video was done in collaboration with{' '}
-            <Link to="https://www.youtube.com/@Terraw" target="_blank">
+            <Link href="https://www.youtube.com/@Terraw" target="_blank">
               Terrasteel,
             </Link>{' '}
             an awesome Terraria youtuber I've been watching for a while, appearing as exposition in
@@ -161,7 +161,10 @@ export const artCategories: ArtCategory[] = [
         children: (
           <>
             This was created to celebrate the{' '}
-            <Link to="https://en.wikipedia.org/wiki/Solar_eclipse_of_April_8,_2024" target="_blank">
+            <Link
+              href="https://en.wikipedia.org/wiki/Solar_eclipse_of_April_8,_2024"
+              target="_blank"
+            >
               Great North American Eclipse,
             </Link>{' '}
             which I had heard about a couple days prior. The idea of an animation about one of the
@@ -189,7 +192,7 @@ export const artCategories: ArtCategory[] = [
             <br />
             Despite it all,{' '}
             <Link
-              to="https://www.reddit.com/r/Terraria/comments/1bzj7j6/comment/kyuosz7/"
+              href="https://www.reddit.com/r/Terraria/comments/1bzj7j6/comment/kyuosz7/"
               target="blank"
             >
               Redigit,
@@ -440,7 +443,7 @@ export const artCategories: ArtCategory[] = [
             chose Louie Zong.
             <br />
             <br />
-            Check out <Link to="/coding/friend-compass">Friend Compass,</Link> the Android App we
+            Check out <Link href="/coding/friend-compass">Friend Compass,</Link> the Android App we
             made at HTN2025!
           </>
         ),
@@ -510,7 +513,7 @@ export const artCategories: ArtCategory[] = [
             experienced.
             <br />
             <br />I also made{' '}
-            <Link target="_blank" to="https://youtu.be/Qeq75XT7UhM">
+            <Link target="_blank" href="https://youtu.be/Qeq75XT7UhM">
               music for this piece!
             </Link>
           </>

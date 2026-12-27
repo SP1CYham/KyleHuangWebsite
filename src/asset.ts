@@ -7,10 +7,10 @@
 export default function asset(path?: string | null): string {
   if (!path) return '';
 
-  // already an absolute URL / protocol-relative / data URI 
+  // already an absolute URL / protocol-relative / data URI
   if (/^([a-z][a-z0-9+.-]*:)?\/\//i.test(path) || path.startsWith('data:')) return path;
 
-  const base = import.meta.env.BASE_URL; // trailing slash, e.g. "/KyleHuangWebsite/"
+  const base = '/'; // trailing slash, e.g. "/KyleHuangWebsite/"
 
   // already resolved against the base — don't prefix twice
   if (path.startsWith(base)) return path;

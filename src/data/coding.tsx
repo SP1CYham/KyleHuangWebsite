@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 import { type ProjectCardProps } from '../components/ProjectCard';
 import { type ArtProject } from './art';
@@ -69,7 +69,7 @@ export const codingProjects: CodingProject[] = [
         <br />
         The game isn't released yet, but I've learned a lot from making it! You can wishlist the
         game on steam, or play a (very) early demo on{' '}
-        <Link to="https://sp1cyham.itch.io/humptys-rise" target="_blank">
+        <Link href="https://sp1cyham.itch.io/humptys-rise" target="_blank">
           itch.io
         </Link>
         .
@@ -146,7 +146,7 @@ export const codingProjects: CodingProject[] = [
         </ul>
         <br />
         Created at Toronto's largest summer hackathon,{' '}
-        <Link to="https://hackthe6ix.com/" target="_blank">
+        <Link href="https://hackthe6ix.com/" target="_blank">
           Hack the 6ix,
         </Link>{' '}
         my team created Exposure to try and help give aspiring photographers an extra leg up. Most
@@ -221,7 +221,7 @@ export const codingProjects: CodingProject[] = [
       <>
         <i>
           *unity or itch is being weird and scaling the game wrong, please just play on the{' '}
-          <Link to="https://sp1cyham.itch.io/circuit-breaker">actual itch page!</Link>
+          <Link href="https://sp1cyham.itch.io/circuit-breaker">actual itch page!</Link>
         </i>
         <br />
         <br />
@@ -303,7 +303,7 @@ export const codingProjects: CodingProject[] = [
     children: (
       <>
         <strong>Friend Compass</strong> was a project was born out of limitation during{' '}
-        <Link to="https://hackthenorth.com/" target="_blank">
+        <Link href="https://hackthenorth.com/" target="_blank">
           Hack the North 2025:
         </Link>{' '}
         My friend Owen, didn't have a data plan. Instead, he had what many data plans do offer is
@@ -572,7 +572,7 @@ export const codingProjects: CodingProject[] = [
         <br />
         <br />
         Of course, you can play the game and it's ARTSFEST version on{' '}
-        <Link to="https://sp1cyham.itch.io/wbs" target="_blank">
+        <Link href="https://sp1cyham.itch.io/wbs" target="_blank">
           itch.io
         </Link>
         .
@@ -598,7 +598,7 @@ export const otherCodingProjects: ArtProject[] = [
         <br />
         <br />
         You can check out the annual game jam{' '}
-        <Link to="https://itch.io/jam/woodlands-cs-club-jam-2025" target="_blank">
+        <Link href="https://itch.io/jam/woodlands-cs-club-jam-2025" target="_blank">
           here!
         </Link>
       </>

@@ -1,13 +1,16 @@
+'use client';
+
 import { useState, useContext, createContext } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import NoiseGrad from './NoiseGrad';
-import { scrollContainerRef } from '../App';
+import { scrollContainerRef } from '../AppShell';
 
 import SpicyhamLogo from './spicyhamLogo';
 import SpicyhamLogoFace from './spicyhamLogoFace';
 
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 import asset from '../asset';
 
@@ -47,7 +50,7 @@ function NavItem({
   index?: number;
 }) {
   const { dropdownFalse } = useContext(dropdownCnxt)!;
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   // project pages count as part of their section, e.g. /art/sherma lights up "art"
   const active = pathname === to || (to !== '/' && pathname.startsWith(to + '/'));
 
@@ -59,8 +62,10 @@ function NavItem({
     'bg-accent group-hover:bg-midtone group-active:bg-light m-1 -mb-2 line-clamp-1 inline-block cursor-default rounded-2xl border-2 border-white px-2 py-1 font-normal text-nowrap text-white transition-all group-hover:px-3 group-hover:font-bold';
 
   return (
-    <NavLink
-      to={to}
+    <Link
+      href={to}
+      scroll={false} // the onClick below scrolls to the top smoothly instead
+      aria-current={active ? 'page' : undefined}
       className={`group h-full align-middle ${mobile ? '' : 'inline-block'}`}
       onClick={() => {
         scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -79,7 +84,7 @@ function NavItem({
         />
         <div className={!mobile ? desktopString : 'text-[1.3rem] text-white'}>{text}</div>
       </div>
-    </NavLink>
+    </Link>
   );
 }
 
@@ -131,7 +136,7 @@ function Header() {
             <div className="flex w-full align-middle whitespace-nowrap">
               <Link
                 className="group mr-3 flex min-w-fit items-center gap-3"
-                to="/"
+                href="/"
                 style={{ textDecoration: 'none' }}
 
                 onMouseEnter={() => setHovered(true)}
@@ -154,7 +159,7 @@ function Header() {
               </nav>
 
               <div className="mr-3 flex h-auto w-full flex-1 flex-row">
-                <Link className="group mt-1 mr-2 ml-auto" to="/light-mode">
+                <Link className="group mt-1 mr-2 ml-auto" href="/light-mode">
                   {darkMode ? (
                     <IoSunny className="text-midtone h-7 w-7 text-center group-hover:text-white" />
                   ) : (

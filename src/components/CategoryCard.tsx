@@ -1,8 +1,10 @@
+'use client';
+
 import { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 
 interface categoryProps {
@@ -22,7 +24,8 @@ export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) 
 
   return (
     <Link
-      to={to}
+      href={to}
+      scroll={false} // the art and coding pages scroll themselves
       className={`bg-accent2 group relative h-full min-w-0 overflow-hidden rounded-3xl transition-all duration-300 hover:cursor-pointer ${darkMode ? 'hover:bg-accent active:bg-white' : 'hover:bg-dark active:bg-black'}`}
       // inline because the global `a` styles in index.css override tailwind classes
       style={{
@@ -82,7 +85,6 @@ export default function Category({
 }) {
   const { mobile } = useContext(AppContext)!;
   function findMaxCat() {
-    console.log(mobile + ' is mobile');
     if (!mobile) return overrideMax ? overrideMax : 4;
     else return 2;
   }

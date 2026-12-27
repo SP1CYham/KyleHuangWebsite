@@ -1,12 +1,15 @@
+'use client';
+
 import { useContext, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Base from '../Base';
 import HeaderGraphic from './HeaderGraphic';
 import NoiseGrad from './NoiseGrad';
 import Card from './Card';
 import Imag from './Imag';
 import asset from '../asset';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 
 export function Itchio({
@@ -52,9 +55,7 @@ export function Itchio({
           style={{
             aspectRatio: itchAspect,
           }}
-        >
-          <a href={itchio}>Play {title} on itch.io</a>
-        </iframe>
+        ></iframe>
       )}
 
       {/* mobile (widget embed) */}
@@ -64,9 +65,7 @@ export function Itchio({
           title={`${title} on itch.io`}
           className="h-auto w-full rounded-2xl border-2 border-white"
           color="var(--color-accent2)"
-        >
-          <a href={itchio}>Play {title} on itch.io</a>
-        </iframe>
+        ></iframe>
       )}
     </div>
   );
@@ -117,7 +116,7 @@ export default function ProjectCard({
   ssPath = '/',
   links = [],
 }: ProjectCardProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { mobile } = useContext(AppContext)!;
 
   const expandSfx = new Howl({
@@ -126,7 +125,7 @@ export default function ProjectCard({
 
   function closeProject() {
     expandSfx.play();
-    navigate('/coding');
+    router.push('/coding', { scroll: false }); // that page scrolls itself
   }
 
   return (
@@ -193,7 +192,7 @@ export default function ProjectCard({
               {links.length !== 0 && <h2 className="mt-6">Links!</h2>}
               {links.map((link, index) => (
                 <Link
-                  to={link[0].toString()}
+                  href={link[0].toString()}
                   replace
                   target="_blank"
                   key={index}
