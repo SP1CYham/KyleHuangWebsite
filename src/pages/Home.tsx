@@ -8,12 +8,15 @@ import { scrollContainerRef } from '../App';
 import NoiseGrad from '../components/NoiseGrad';
 import { Link } from 'react-router-dom';
 import asset from '../asset';
+import usePageTitle from '../usePageTitle';
 import { Howl } from 'howler';
 
 const clickSfx = new Howl({ src: [asset('/assets/sfx/click.ogg')] });
 const sayHiSfx = new Howl({ src: [asset('/assets/sfx/sayHi.mp3')], loop: true });
 
 export default function Home() {
+  usePageTitle();
+
   const [hover, setHover] = useState(false);
   const gifRef = useRef<HTMLVideoElement>(null);
   const waveRef = useRef<HTMLVideoElement>(null);

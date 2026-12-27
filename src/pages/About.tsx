@@ -2,6 +2,7 @@ import Base from '../Base';
 import HeaderGraphic from '../components/HeaderGraphic';
 import { Link } from 'react-router-dom';
 import asset from '../asset';
+import usePageTitle from '../usePageTitle';
 import { Howl } from 'howler';
 
 const clickSfx = new Howl({
@@ -9,6 +10,8 @@ const clickSfx = new Howl({
 });
 
 export default function About() {
+  usePageTitle('about');
+
   return (
     <>
       <HeaderGraphic title="ABOUT ME" finalMult={1.02} />

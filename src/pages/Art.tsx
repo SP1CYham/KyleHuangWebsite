@@ -9,6 +9,7 @@ import ArtCard from '../components/ArtCard';
 import BackLink from '../components/BackLink';
 import MusicPlayer from '../components/MusicPlayer';
 import NotFound from './NotFound';
+import usePageTitle from '../usePageTitle';
 
 import { artCategories, type ArtCategory } from '../data/art';
 
@@ -48,6 +49,8 @@ export default function Art() {
   const category = artCategories.find((c) => c.slug === slug);
   const parent = artCategories.find((c) => c.projects.some((p) => p.slug === slug));
   const project = parent?.projects.find((p) => p.slug === slug);
+
+  usePageTitle(project?.title ?? category?.tile.title ?? (slug ? 'page not found' : 'art'));
 
   const showCategory = category !== undefined;
   const showProject = project !== undefined;

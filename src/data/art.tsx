@@ -9,6 +9,7 @@ import { type MusicPlayerProps } from '../components/MusicPlayer';
 
 export interface ArtProject extends ArtCardProps {
   slug: string;
+  thumb?: string; // link preview image. only needed if there's no img or youtube video
 }
 
 export interface ArtCategory {
@@ -499,6 +500,7 @@ export const artCategories: ArtCategory[] = [
         slug: 'late-drive-home',
         title: 'Late Drive Home',
         video: '/assets/art/2D/lateDriveHome.webm',
+        thumb: '/assets/art/2D/lateDriveHomeThumb.webp',
         frames: '16, 8 fps',
         date: 'June 28, 2024',
         time: '~5-7 days',
@@ -569,6 +571,7 @@ export const artCategories: ArtCategory[] = [
         slug: 'pandas-plight',
         title: "Panda's Plight",
         video: '/assets/art/2D/hang.webm',
+        thumb: '/assets/art/2D/hangThumb.webp',
         date: 'Dec. 16, 2022',
         time: '~2 days',
         children: (
@@ -1022,6 +1025,7 @@ export const artCategories: ArtCategory[] = [
         slug: 'animation-workshop',
         title: 'Animation Workshop',
         video: '/assets/art/promo/animWorkshop.webm',
+        thumb: '/assets/art/promo/animWorkshopThumb.webp',
         links: [['https://www.instagram.com/p/DCZN2dhJAhU/?img_index=1', 'insta link!']],
         children: <>I also did a workshop on animation!</>,
       },

@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import usePageTitle from '../usePageTitle';
 
 export default function NotFound() {
+  usePageTitle('page not found');
+
   return (
     <>
       <div className="h-[85vh]">

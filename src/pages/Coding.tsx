@@ -9,6 +9,7 @@ import ProjectCard from '../components/ProjectCard';
 import ArtCard from '../components/ArtCard';
 import BackLink from '../components/BackLink';
 import NotFound from './NotFound';
+import usePageTitle from '../usePageTitle';
 
 import { codingProjects, otherCodingProjects } from '../data/coding';
 
@@ -22,6 +23,13 @@ const tiles = [
     to: '/coding/other',
   },
 ];
+
+function titleFor(slug?: string) {
+  if (!slug) return 'coding';
+  if (slug === 'other') return 'other projects';
+  const project = [...codingProjects, ...otherCodingProjects].find((p) => p.slug === slug);
+  return project?.title ?? 'page not found';
+}
 
 // the part above the project grid. null means there's no such project
 function openProject(slug?: string) {
@@ -56,6 +64,7 @@ function openProject(slug?: string) {
 
 export default function Coding() {
   const { slug } = useParams();
+  usePageTitle(titleFor(slug));
 
   useEffect(() => {
     scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
