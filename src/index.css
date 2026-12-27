@@ -177,6 +177,11 @@ button:active {
     background-color: var(--color-light);
 }
 
+/* the descriptions in content/. leaves an empty line between paragraphs, but not before a list */
+.entry-text > * + *:not(ul) {
+    margin-top: 1lh;
+}
+
 ul{
     padding-left: 36px;
     list-style-type: "→  ";
