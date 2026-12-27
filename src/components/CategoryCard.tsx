@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
 import { AppContext } from '../App';
@@ -8,7 +9,7 @@ interface categoryProps {
   title: string;
   text: string;
   img: string;
-  onClick?: () => void;
+  to: string;
   flex: number;
 }
 
@@ -16,19 +17,22 @@ const leverUpSfx = new Howl({
   src: [asset('/assets/sfx/leverUp.ogg')],
 });
 
-export function CategoryCard({ title, text, img, onClick, flex = 1 }: categoryProps) {
+export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) {
   const { darkMode } = useContext(AppContext)!;
 
-  function click() {
-    onClick?.();
-    leverUpSfx.play();
-  }
-
   return (
-    <div
+    <Link
+      to={to}
       className={`bg-accent2 group relative h-full min-w-0 overflow-hidden rounded-3xl transition-all duration-300 hover:cursor-pointer ${darkMode ? 'hover:bg-accent active:bg-white' : 'hover:bg-dark active:bg-black'}`}
-      style={{ flex }}
-      onClick={click}
+      // inline because the global `a` styles in index.css override tailwind classes
+      style={{
+        flex,
+        color: 'inherit',
+        fontWeight: 'inherit',
+        textDecoration: 'none',
+        transition: 'all 300ms',
+      }}
+      onClick={() => leverUpSfx.play()}
     >
       <img
         src={asset(img)}
@@ -65,7 +69,7 @@ export function CategoryCard({ title, text, img, onClick, flex = 1 }: categoryPr
           </NoiseGrad>
         </NoiseGrad>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -112,7 +116,7 @@ export default function Category({
               title={category.title}
               text={category.text}
               img={category.img}
-              onClick={category.onClick}
+              to={category.to}
               flex={category.flex}
             />
           ))}

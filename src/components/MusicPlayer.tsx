@@ -6,7 +6,7 @@ import asset from '../asset';
 
 import { AppContext } from '../App';
 
-interface MusicPlayerProps {
+export interface MusicPlayerProps {
   title?: string;
   src?: string; // path to an audio file in /public. omit for a silent demo
   duration?: number; // fallback length (seconds), used only when there's no real audio
@@ -53,6 +53,13 @@ export default function MusicPlayer({
     if (playing) el.play().catch(() => setPlaying(false));
     else el.pause();
   }, [playing]);
+
+  // on a direct visit (or with cached audio) the metadata can load before this mounts,
+  // in which case onLoadedMetadata never reaches us, so read the length here too
+  useEffect(() => {
+    const el = audioRef.current;
+    if (el && el.readyState >= HTMLMediaElement.HAVE_METADATA) setTotal(el.duration);
+  }, []);
 
   // keep the native <audio> in sync with the global mute (set the property directly,
   // since React doesn't reliably reflect the `muted` attribute onto the element)

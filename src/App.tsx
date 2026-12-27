@@ -1,4 +1,4 @@
-import { useState, createContext, createRef, lazy, Suspense, useRef, useEffect } from 'react';
+import { useState, createContext, createRef, lazy, Suspense, useEffect } from 'react';
 import './index.css';
 
 import { Howler } from 'howler';
@@ -29,8 +29,6 @@ interface ContextTypes {
   screenWidth: number;
   mobile: boolean;
   triggerWidth: () => void;
-  registerFn: (fn: () => void) => void;
-  triggerFn: () => void;
 }
 
 export const AppContext = createContext<ContextTypes | null>(null);
@@ -91,16 +89,6 @@ function App() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const fnRef = useRef<(() => void) | null>(null);
-
-  function registerFn(fn: () => void) {
-    fnRef.current = fn;
-  }
-
-  function triggerFn() {
-    fnRef.current?.();
-  }
-
   return (
     <>
       <AppContext.Provider
@@ -114,8 +102,6 @@ function App() {
           screenWidth,
           mobile,
           triggerWidth,
-          registerFn,
-          triggerFn,
         }}
       >
         <Suspense fallback={<div>loading...</div>}>
@@ -138,8 +124,8 @@ function App() {
                 <main className="min-h-full">
                   <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="/coding" element={<Coding />} />
-                    <Route path="/art" element={<Art />} />
+                    <Route path="/coding/:slug?" element={<Coding />} />
+                    <Route path="/art/:slug?" element={<Art />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/light-mode" element={<LightMode />} />
                     <Route path="/resume" element={<Resume />} />

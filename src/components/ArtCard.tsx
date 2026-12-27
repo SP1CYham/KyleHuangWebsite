@@ -14,6 +14,7 @@ import { Howl } from 'howler';
 import { TbKeyframes } from 'react-icons/tb';
 import { IoMdTime } from 'react-icons/io';
 import { MdDateRange } from 'react-icons/md';
+import { FaLink } from 'react-icons/fa6';
 
 const expandSfx = new Howl({
   src: [asset('/assets/sfx/expand.mp3')],
@@ -44,7 +45,7 @@ function ArtInfo(info = '', value = '', icon = 0) {
   );
 }
 
-interface ArtCardProps {
+export interface ArtCardProps {
   title: string;
   img?: string;
   imgs?: string[];
@@ -63,6 +64,8 @@ interface ArtCardProps {
   wipsNum?: number;
   wips?: string[][];
   wipsPath?: string;
+  to?: string; //link to this card's own page
+  defaultOpen?: boolean;
 }
 
 export default function ArtCard({
@@ -84,11 +87,22 @@ export default function ArtCard({
   wipsNum = 3,
   wips,
   wipsPath = '',
+  to,
+  defaultOpen = false,
 }: ArtCardProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [itchOpen, setItchOpen] = useState(false);
 
   const { mobile } = useContext(AppContext)!;
+
+  const heading = to ? (
+    // inline styles because the global `a` styles in index.css override tailwind classes
+    <Link to={to} style={{ color: 'inherit', fontWeight: 'inherit', textDecoration: 'none' }}>
+      {title} <FaLink className="text-midtone inline h-4 w-4" aria-hidden />
+    </Link>
+  ) : (
+    title
+  );
 
   function addPath(wipsVar: string[][]) {
     if (wipsVar == null) return [];
@@ -115,7 +129,7 @@ export default function ArtCard({
             <h2
               className={`-mt-2 mb-1 transition-all duration-200 ease-in-out ${open ? 'h-auto opacity-100 md:h-0 md:opacity-0' : 'h-auto opacity-100'}`}
             >
-              {title}
+              {heading}
             </h2>
             {img && (
               <>
@@ -219,7 +233,7 @@ export default function ArtCard({
             xtraOpacity={50}
           >
             <h2 className="mb-2 hidden shrink-0 truncate text-balance wrap-anywhere md:block">
-              {title}
+              {heading}
             </h2>
             <p className="mb-4 min-h-12 shrink-0 place-content-center">{children}</p>
 

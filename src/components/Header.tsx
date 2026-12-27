@@ -46,9 +46,10 @@ function NavItem({
   mobile?: boolean;
   index?: number;
 }) {
-  const { triggerFn } = useContext(AppContext)!;
   const { dropdownFalse } = useContext(dropdownCnxt)!;
   const { pathname } = useLocation();
+  // project pages count as part of their section, e.g. /art/sherma lights up "art"
+  const active = pathname === to || (to !== '/' && pathname.startsWith(to + '/'));
 
   const clickSfx = new Howl({
     src: [asset('/assets/sfx/click.ogg')],
@@ -64,9 +65,6 @@ function NavItem({
       onClick={() => {
         scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
         clickSfx.play();
-        if (text === 'coding') {
-          triggerFn();
-        }
         dropdownFalse();
       }}
     >
@@ -74,7 +72,7 @@ function NavItem({
         <Icon
           className={
             mobile
-              ? `mr-5.5 -ml-2.5 h-auto w-5 ${to === pathname ? 'text-white' : 'text-midtone'}`
+              ? `mr-5.5 -ml-2.5 h-auto w-5 ${active ? 'text-white' : 'text-midtone'}`
               : 'hidden'
           }
           index={index}

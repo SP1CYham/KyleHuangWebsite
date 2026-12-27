@@ -1,12 +1,11 @@
 import { useContext, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Base from '../Base';
 import HeaderGraphic from './HeaderGraphic';
 import NoiseGrad from './NoiseGrad';
 import Card from './Card';
 import Imag from './Imag';
 import asset from '../asset';
-import { CategoryContext } from '../pages/Coding';
 import { AppContext } from '../App';
 import { Howl } from 'howler';
 
@@ -73,6 +72,29 @@ export function Itchio({
   );
 }
 
+export interface ProjectCardProps {
+  titleImg?: string | null;
+  title: string;
+  titleShadow?: string | null;
+  pixel?: boolean;
+  video?: string;
+  videoLoop?: boolean;
+  imgMinusHeight?: number;
+  tagline?: string;
+  img?: string;
+  youtube?: string;
+  itchio?: string;
+  itchioEmbed?: number | null;
+  itchioEmbedMobile?: number | null;
+  itchAspect?: number;
+  overrideEmbed?: string | null;
+  children: ReactNode;
+  uses?: string[];
+  ss?: string[][];
+  ssPath?: string;
+  links?: string[][];
+}
+
 export default function ProjectCard({
   titleImg = null,
   title,
@@ -94,29 +116,8 @@ export default function ProjectCard({
   ss = [],
   ssPath = '/',
   links = [],
-}: {
-  titleImg?: string | null;
-  title: string;
-  titleShadow?: string | null;
-  pixel?: boolean;
-  video?: string;
-  videoLoop?: boolean;
-  imgMinusHeight?: number;
-  tagline?: string;
-  img?: string;
-  youtube?: string;
-  itchio?: string;
-  itchioEmbed?: number | null;
-  itchioEmbedMobile?: number | null;
-  itchAspect?: number;
-  overrideEmbed?: string | null;
-  children: ReactNode;
-  uses?: string[];
-  ss?: string[][];
-  ssPath?: string;
-  links?: string[][];
-}) {
-  const { resetProjIndex } = useContext(CategoryContext)!;
+}: ProjectCardProps) {
+  const navigate = useNavigate();
   const { mobile } = useContext(AppContext)!;
 
   const expandSfx = new Howl({
@@ -125,7 +126,7 @@ export default function ProjectCard({
 
   function closeProject() {
     expandSfx.play();
-    resetProjIndex();
+    navigate('/coding');
   }
 
   return (
