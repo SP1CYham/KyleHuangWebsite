@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  useState,
-  createContext,
-  createRef,
-  useEffect,
-  useSyncExternalStore,
-  type ReactNode,
-} from 'react';
+import { useState, createContext, createRef, useEffect, type ReactNode } from 'react';
 
 import { Howler } from 'howler';
 
@@ -24,8 +17,6 @@ interface ContextTypes {
   toggleMachine: () => void;
   muted: boolean;
   toggleMute: () => void;
-  screenWidth: number;
-  mobile: boolean;
 }
 
 export const AppContext = createContext<ContextTypes | null>(null);
@@ -43,15 +34,6 @@ function getInitialDarkMode(): boolean {
   */
 
 export const scrollContainerRef = createRef<HTMLDivElement>();
-
-// the pages are built without a browser, so there's no real width until they load.
-// they get built at a desktop width, then react switches to the real one
-const BUILD_WIDTH = 1280;
-
-function subscribeToResize(callback: () => void) {
-  window.addEventListener('resize', callback);
-  return () => window.removeEventListener('resize', callback);
-}
 
 // everything that stays put while moving between pages (see app/layout.tsx)
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -78,13 +60,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
     Howler.mute(muted);
   }, [muted]);
 
-  const screenWidth = useSyncExternalStore(
-    subscribeToResize,
-    () => window.innerWidth,
-    () => BUILD_WIDTH,
-  );
-  const mobile = screenWidth <= 768;
-
   return (
     <AppContext.Provider
       value={{
@@ -94,8 +69,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
         toggleMachine,
         muted,
         toggleMute,
-        screenWidth,
-        mobile,
       }}
     >
       <OverlayProvider>

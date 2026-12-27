@@ -32,6 +32,11 @@ function pseudoRandom(seed: string, index: number) {
   return (h >>> 0) / 4294967296;
 }
 
+// phones only have room for 2 out of every 5 bars, so these are the ones to keep
+function showOnPhone(index: number) {
+  return index % 5 === 0 || index % 5 === 3;
+}
+
 export default function MusicPlayer({
   title = 'untitled track',
   src,
@@ -46,14 +51,13 @@ export default function MusicPlayer({
   const rafRef = useRef<number | null>(null);
   const lastTs = useRef<number | null>(null);
 
-  const { mobile, muted, darkMode } = useContext(AppContext)!;
-  const waveBars = mobile ? Math.round(bars / 2.5) : bars;
+  const { muted, darkMode } = useContext(AppContext)!;
 
   // stable fake waveform: heights in 0.15–1, only regenerated if the bar count changes.
   // not Math.random(), since the built page and the browser have to draw the same bars
   const waveform = useMemo(
-    () => Array.from({ length: waveBars }, (_, i) => 0.15 + pseudoRandom(title, i) * 0.85),
-    [title, waveBars],
+    () => Array.from({ length: bars }, (_, i) => 0.15 + pseudoRandom(title, i) * 0.85),
+    [title, bars],
   );
 
   const progress = total > 0 ? Math.min(current / total, 1) : 0;
@@ -162,8 +166,8 @@ export default function MusicPlayer({
             <div
               key={i}
               className={`min-w-0 flex-1 rounded-full transition-colors duration-150 ${
-                i / waveBars < progress ? 'bg-midtone' : 'bg-accent/70'
-              }`}
+                i / bars < progress ? 'bg-midtone' : 'bg-accent/70'
+              } ${showOnPhone(i) ? '' : 'phone:hidden'}`}
               style={{ height: `${h * 100}%` }}
             />
           ))}

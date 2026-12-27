@@ -17,7 +17,7 @@ const NoiseGrad = forwardRef<
     numOctaves?: number;
     xtraOpacity?: number;
     head?: boolean;
-    headScaleX?: number;
+    headScaleX?: number | string;
   }
 >(
   (

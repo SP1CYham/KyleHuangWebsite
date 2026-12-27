@@ -1,10 +1,9 @@
 'use client';
 
-import { useContext, useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, type CSSProperties } from 'react';
 
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
-import { AppContext } from '../AppShell';
 
 export default function HeaderGraphic({
   height = 300,
@@ -36,21 +35,24 @@ export default function HeaderGraphic({
   finalMult?: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [scaleX, setScaleX] = useState(scaleXBase);
+  const [scaleX, setScaleX] = useState<number | null>(null);
 
-  const { mobile } = useContext(AppContext)!;
-  const smallScreenMult = mobile ? 1 : 0;
+  // stretches the title to fit a certain width
+  function scaleFor(width: number) {
+    const raw = scaleXBase + (width / 100) * scaleXMultiplier;
+    return Math.min(scaleXMax, Math.max(scaleXMin, raw));
+  }
+
+  // until the real width is measured, assume the smallest (min-w-110) or largest (max-w-200)
+  // size below, so the title already fits on most screens before any js runs
+  const guesses = { '--phone-scale': scaleFor(440), '--desktop-scale': scaleFor(800) };
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el || src) return;
 
     const observer = new ResizeObserver(([entry]) => {
-      const width = entry.contentRect.width;
-
-      const raw = scaleXBase + (width / 100) * scaleXMultiplier;
-      const clamped = Math.min(scaleXMax, Math.max(scaleXMin, raw));
-      setScaleX(clamped);
+      setScaleX(scaleFor(entry.contentRect.width));
     });
 
     console.log('Container width observed by header graphic: ' + title);
@@ -130,8 +132,8 @@ export default function HeaderGraphic({
             {src == null && video == null && (
               <div className="@container-size h-full w-full hover:cursor-default">
                 <div
-                  className="flex h-full w-full flex-col items-center px-20 pt-7 pb-14"
-                  style={{ transform: `scaleX(${1 - 0.25 * smallScreenMult})` }}
+                  className="phone:[transform:scaleX(0.75)] phone:[--title-scale:var(--phone-scale)] flex h-full w-full [transform:scaleX(1)] flex-col items-center px-20 pt-7 pb-14 [--title-scale:var(--desktop-scale)]"
+                  style={guesses as CSSProperties}
                 >
                   <NoiseGrad
                     ref={containerRef}
@@ -160,7 +162,7 @@ export default function HeaderGraphic({
                       overrideColor="var(--color-midtone)"
                       overridePercent={60}
                       head={true}
-                      headScaleX={scaleX * finalMult}
+                      headScaleX={`calc(${scaleX ?? 'var(--title-scale)'} * ${finalMult})`}
                     >
                       {title}
                     </NoiseGrad>

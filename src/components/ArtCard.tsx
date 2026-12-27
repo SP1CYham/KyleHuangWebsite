@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import { useState, useContext } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 
 import Card from './Card';
@@ -9,7 +9,6 @@ import Carousel from './Carousel';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
 import { Itchio } from './ProjectCard';
-import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 
 //icons
@@ -94,8 +93,6 @@ export default function ArtCard({
 }: ArtCardProps) {
   const [open, setOpen] = useState(defaultOpen);
   const [itchOpen, setItchOpen] = useState(false);
-
-  const { mobile } = useContext(AppContext)!;
 
   const heading = to ? (
     // inline styles because the global `a` styles in index.css override tailwind classes
@@ -184,16 +181,16 @@ export default function ArtCard({
 
             {itchio && (
               <>
-                {!mobile && (
-                  <button
-                    onClick={() => setItchOpen(!itchOpen)}
-                    className="h-20 text-2xl font-black"
-                  >
-                    {itchOpen ? 'close game' : 'load game!'}
-                  </button>
-                )}
-                {(itchOpen || mobile) &&
-                  Itchio({ title, itchio, itchioEmbed, itchioEmbedMobile, mobile })}
+                <button
+                  onClick={() => setItchOpen(!itchOpen)}
+                  className="phone:hidden h-20 text-2xl font-black"
+                >
+                  {itchOpen ? 'close game' : 'load game!'}
+                </button>
+                {/* phones always show the itch.io widget, since the game won't run there */}
+                <div className={itchOpen ? 'contents' : 'phone:contents hidden'}>
+                  {Itchio({ title, itchio, itchioEmbed, itchioEmbedMobile, game: itchOpen })}
+                </div>
               </>
             )}
             {children !== null && (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext } from 'react';
+import { Fragment, useContext } from 'react';
 import Link from 'next/link';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
@@ -26,7 +26,7 @@ export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) 
     <Link
       href={to}
       scroll={false} // the art and coding pages scroll themselves
-      className={`bg-accent2 group relative h-full min-w-0 overflow-hidden rounded-3xl transition-all duration-300 hover:cursor-pointer ${darkMode ? 'hover:bg-accent active:bg-white' : 'hover:bg-dark active:bg-black'}`}
+      className={`bg-accent2 group relative h-60 min-w-0 overflow-hidden rounded-3xl transition-all duration-300 hover:cursor-pointer ${darkMode ? 'hover:bg-accent active:bg-white' : 'hover:bg-dark active:bg-black'}`}
       // inline because the global `a` styles in index.css override tailwind classes
       style={{
         flex,
@@ -76,6 +76,21 @@ export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) 
   );
 }
 
+// which tiles end a row, if a row is full once its tiles' flex adds up to max
+function rowEnds(categories: categoryProps[], max: number) {
+  const ends = new Set([categories.length - 1]);
+  let rowFlex = 0;
+
+  categories.forEach((category, index) => {
+    rowFlex += category.flex;
+    if (rowFlex >= max) {
+      ends.add(index);
+      rowFlex = 0;
+    }
+  });
+  return ends;
+}
+
 export default function Category({
   categoryArray,
   overrideMax = null,
@@ -83,46 +98,18 @@ export default function Category({
   categoryArray: categoryProps[];
   overrideMax?: number | null;
 }) {
-  const { mobile } = useContext(AppContext)!;
-  function findMaxCat() {
-    if (!mobile) return overrideMax ? overrideMax : 4;
-    else return 2;
-  }
-
-  const allCategories: categoryProps[][] = [];
-  let currentRow: categoryProps[] = [];
-  let currentFlex = 0;
-
-  categoryArray.forEach((category) => {
-    currentFlex += category.flex;
-    currentRow.push(category);
-    if (currentFlex >= findMaxCat()) {
-      allCategories.push(currentRow);
-      currentRow = [];
-      currentFlex = 0;
-    }
-  });
-
-  //flush remaining items
-  if (currentRow.length > 0) {
-    allCategories.push(currentRow);
-  }
+  // phones fit fewer tiles in a row, so each screen size gets its own line breaks
+  const desktopBreaks = rowEnds(categoryArray, overrideMax ?? 4);
+  const phoneBreaks = rowEnds(categoryArray, 2);
 
   return (
-    <div className="flex flex-col gap-3">
-      {allCategories.map((row, rowIndex) => (
-        <div key={rowIndex} className="mb-3 flex h-60 gap-3">
-          {row.map((category, catIndex) => (
-            <CategoryCard
-              key={catIndex}
-              title={category.title}
-              text={category.text}
-              img={category.img}
-              to={category.to}
-              flex={category.flex}
-            />
-          ))}
-        </div>
+    <div className="flex flex-wrap gap-3">
+      {categoryArray.map((category, index) => (
+        <Fragment key={category.to}>
+          <CategoryCard {...category} />
+          {desktopBreaks.has(index) && <div className="phone:hidden basis-full" />}
+          {phoneBreaks.has(index) && <div className="phone:block hidden basis-full" />}
+        </Fragment>
       ))}
     </div>
   );
