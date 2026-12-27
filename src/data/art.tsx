@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { type ArtCardProps } from '../components/ArtCard';
 import { type MusicPlayerProps } from '../components/MusicPlayer';
+import { artEntry } from './entries';
 
 // every slug here becomes a page at /art/<slug>. categories and projects share that space,
 // so a slug can only be used once in this file
@@ -202,40 +203,7 @@ export const artCategories: ArtCategory[] = [
         ),
       },
 
-      {
-        slug: 'sherma',
-        title: 'Sherma (Silksong Animated)',
-        youtube: 'https://www.youtube.com/embed/a-2mq2p-guY',
-        software: ['Toonsquid', 'Premiere Pro', 'After Effects'],
-        frames: '720 (15 fps)',
-        time: '1 week',
-        date: 'Nov 23, 2025',
-        links: [
-          ['https://www.youtube.com/watch?v=a-2mq2p-guY', 'Youtube Link!'],
-          ['https://giphy.com/gifs/pixel-sp1cyham-hk-silksong-dUWwzOoultuiIjy8u4', 'Giphy Link!'],
-        ],
-        children: (
-          <>
-            A Hollow Knight: Silksong animation! I had the idea of Hornet playing along with Sherma
-            for a while, but never got around to making it. Even after I started animating, I
-            struggled to get the backgrounds looking right and lost motivation.
-            <br />
-            <br />
-            This was also my first full-blown animation made with Toonsquid! If you noticed the
-            shading and compositing is wayyy better in this video than any previous video, that's
-            why.
-            <br />
-            <br />
-            I knew the Silksong hype kinda died down so the video wouldn't do great, so I posted it
-            on Reddit and a gif on Giphy first. Somehow I check 3 days later and the gif blows up on
-            Giphy with a million views. Then I get like 3 messages on Reddit asking if they could
-            repost the video on youtube, and someone actually reposts on youtube and that one blows
-            up.
-            <br />
-            <br />I then proceeded to post on Youtube. It did not blow up. Life is unfair.
-          </>
-        ),
-      },
+      artEntry('sherma'),
 
       {
         slug: 'terraria-goblin-tinkerer',
@@ -520,46 +488,7 @@ export const artCategories: ArtCategory[] = [
         ),
       },
 
-      {
-        slug: 'esl-door-mural',
-        title: 'ESL Door Mural',
-        img: '/assets/art/2D/eslDoor/eslDoor.webp',
-        wipsPath: '/assets/art/2D/eslDoor/',
-        wips: [
-          ['cDoorIRL.webp', 'the real door at The Woodlands Secondary School!'],
-          [
-            'cDoorInit.webp',
-            'my initial proposal was for a different door. i was not picked (obviously) but had the opportunity to do ESL instead! thankfully one of my friends was picked and did a great job!',
-          ],
-          [
-            'cDoorSketch.webp',
-            'a preliminary sketch. i actually like the wonders of the world in the background, i wish i did that in the final design.',
-          ],
-        ],
-        date: 'May 8, 2024',
-        time: 'like a month',
-        children: (
-          <>
-            Our highschool, The Woodlands, has door mural opportunities for artists every year.
-            Doors to classrooms wrapped with student artwork, and I think its awesome!
-            <br />
-            <br />I decided to submit a mural design in 2024, originally for a science classroom
-            (you can see my old design below), but one of my friends got the mural instead (100%
-            deserved), and the art teacher asked if I wanted to do the ESL (english as a second
-            language) mural instead.
-            <br />
-            <br />I didn't know what design I'd even do but I decided on doing it anyways. Designing
-            the mural was also really difficult since there was a huge window in the middle of the
-            door (most of the design had to sit at the floor).
-            <br />
-            <br />I decided on a "hang in there" poster-like design, with a cat gliding down with a
-            bunch of different country flags into Canada. I really tried to get "hang in there" text
-            in the door design, with a bunch of different languages but ultimately decided against
-            it. The main subject being a cat meant the design could be universally related to, no
-            matter what race, religion, culture, etc you were.
-          </>
-        ),
-      },
+      artEntry('esl-door-mural'),
 
       {
         slug: 'lost-flock',

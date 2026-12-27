@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 
+import { entryPaths } from './data/entries';
 import { pages, type Page } from './data/routes';
 
 // the tab title and link preview of a page. link previews don't run javascript, so next puts
@@ -14,6 +15,11 @@ function checkPages() {
   const duplicates = paths.filter((p, i) => paths.indexOf(p) !== i);
   if (duplicates.length > 0) {
     throw new Error(`these slugs are used more than once: ${duplicates.join(', ')}`);
+  }
+  const unlisted = entryPaths.filter((entry) => !paths.includes(entry.path));
+  if (unlisted.length > 0) {
+    const names = unlisted.map((entry) => entry.file).join(', ');
+    throw new Error(`add these to data/art.tsx or data/coding.tsx: ${names}`);
   }
 }
 checkPages();
