@@ -59,7 +59,7 @@ function Footer() {
         {icon('https://discord.gg/MD26m85Qq5', 5) /*discord*/}
         {icon('https://sp1cyham.itch.io/', 8) /*itchio*/}
         {icon('https://github.com/SP1CYham', 2) /*github*/}
-        {icon('https://www.linkedin.com/in/kyle-huang-3373b4422/', 3) /*linkedin*/}
+        {icon('https://www.linkedin.com/in/kyle-huang-cs/', 3) /*linkedin*/}
       </div>
 
       {/*

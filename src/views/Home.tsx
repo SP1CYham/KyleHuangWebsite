@@ -70,7 +70,7 @@ export default function Home() {
       <Base maxW={45} className="z-10">
         <h1 className="mb-3 leading-10 text-balance">hello, i'm kyle huang!</h1>
         <p className="text-center">
-          i'm a developer, animator and incoming Waterloo CS student. <br /> it's nice to meet you!
+          i'm a developer, animator and a UWaterloo CS student. <br /> it's nice to meet you!
         </p>
 
         <div className="flex w-full justify-center">
@@ -116,18 +116,15 @@ export default function Home() {
             <Link href="https://www.youtube.com/@SPICYham/videos" target="_blank">
               youtube channel
             </Link>{' '}
-            with over <strong> 108,000 subscribers</strong>
+            with over <strong> 112,000 subscribers</strong>
           </li>
           <li>
-            developing{' '}
-            <Link href="https://sp1cyham.itch.io/humptys-rise" target="_blank">
-              Humpty's Rise,
-            </Link>{' '}
-            a dungeon-crawler with <strong>procedural gen, balatro-style upgrades</strong> using
-            unity
+            developing <Link href="/coding/humptys-rise">Humpty's Rise,</Link> a dungeon-crawler
+            with <strong>procedural gen, balatro-style upgrades</strong> using unity
           </li>
           <li>
-            competing in lots of <Link href="/coding">hackathons and game jams!</Link>
+            competing in lots of{' '}
+            <Link href="/coding/circuit-breaker">hackathons and game jams!</Link>
           </li>
           <br />
           <br />

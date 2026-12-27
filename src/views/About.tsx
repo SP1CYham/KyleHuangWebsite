@@ -29,13 +29,13 @@ export default function About() {
             <h2 className="text-midtone mt-3 mb-2 text-2xl md:-mt-2">Hiya!</h2>
             <div>
               I'm <strong>Kyle Huang</strong>, but people online may know me as{' '}
-              <strong>SPICYHAM</strong>. I'm an animator, developer and CS student heading to the
-              University of Waterloo this fall.
+              <strong>SPICYHAM</strong>. I'm an animator, developer and CS student at the University
+              of Waterloo.
               <br />
               <br />
               I've been actively posting content for 6 years, amassing{' '}
               <strong>80+ million views</strong> in total. My animations and games have been
-              recognized by publishers and gamemakers such as <strong>ReLogic</strong>,{' '}
+              recognized by people and companies like <strong>ReLogic</strong>,{' '}
               <strong>Game Maker's Toolkit</strong>, and <strong>Critical Reflex</strong>,
               publishers of games like Terraria and Buckshot Roulette.
               <br />
