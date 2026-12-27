@@ -1,0 +1,58 @@
+---
+title: Exposure
+tagline: A full photography editing suite + personalized coach
+tileText: full photography editing suite + personalized coach
+tileImg: cCurateSet.webp
+folder: /assets/coding/exposure
+video: exposureTitle.webm
+youtube: DXqbNUakSM8
+titleShadow: '#3E157080'
+uses:
+  [
+    Expo,
+    React Native,
+    Auth0,
+    MongoDB Atlas,
+    Gemini API,
+    Nano Banana,
+    Python,
+    Non-Destructive Editing,
+    Fast API,
+    Figma,
+    Adobe After Effects,
+    ElevenLabs + LiveKit,
+    Typescript,
+  ]
+links:
+  github link: https://github.com/waaberi/ht6-2026
+  devpost: https://devpost.com/software/exposure-qet3vc
+  demo video: youtube
+pics:
+  cCamera.webp: the basic camera, with additional features like leveling.
+  cCropRight.webp: the coach can analyse and suggest changes, like cropping out the right distraction.
+  cMetadata.webp: the coach can also scrape metadata, giving advice central to your model of camera.
+  cAdjustments.webp: tweak your photo; the photographer remains in control.
+  cGen1.webp: replace unwanted parts of your photo.
+  cGen2.webp: voila!
+  cCurateSet.webp: the coach can curate your photos, and even preview your portfolio!
+---
+
+**Exposure** is a fully-fledged photography suite, with:
+
+- A built-in camera with grid + leveling aids
+- Editing tools to adjust light, color, crop, etc
+- A fully integrated AI coach powered by Gemini, giving you suggestions and tips for shooting and edits
+- Cloud sync and an account system with MongoDB Atlas and Auth0
+- Presets and image generation with non-destructive editing, fully preserving layer history
+- Chats, where the user can ask anything about their photos
+- A portfolio curation and preview system!
+
+Created at Toronto's largest summer hackathon, [Hack the 6ix,](https://hackthe6ix.com/) my team created Exposure to try and help give aspiring photographers an extra leg up. Most existing apps, such as Photoshop and Lightroom, are not adapted for the need of non-technical people / beginners. The idea was inspired by my mom, who loves taking photographs but is completely lost on how to edit or color grade.
+
+Exposure analyses your photo and suggests adjustments, showing where in the photo the suggestions applies. It also scrapes metadata, including photo ISO, aperture, camera model, lens and more, giving tips for shooting. Image generation is powered by Nano Banana and uses a diffing algorithm to seperate the original and modified parts of the image. All adjustments can be saved as presets, which (along with generated assets) act as non-destructive layers applied on top of the photo. In the gallery, Exposure can curate your list of images, and prepare a portfolio preview. Exposure makes sure the photographer is always in control.
+
+The backend is built using FastAPI, using Auth0 and MongoDB Atlas for cloud storage and account systems. The user is able to chat using ElevenLabs + LiveKit about any photo in the gallery to ask for tips or even question like: "what lens should I buy next?". The app supports both IOS and Android, and the development environment works on MacOS, Linux and Windows.
+
+<div className="text-accent mt-0! text-[7px]">
+  yes, i know, ai bad. i hate gen ai too. unfortunately, i need a job.
+</div>

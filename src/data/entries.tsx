@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { isValidElement, type ReactNode } from 'react';
 import type { MDXContent } from 'mdx/types';
 
 import type { ArtProject } from './art';
@@ -75,6 +76,10 @@ function openEntry(section: 'art' | 'coding', slug: string) {
     return name && mediaPath(name);
   };
 
+  // called rather than written as <Content />, so routes.ts can read the text inside
+  const body = Content({});
+  const hasBody = isValidElement<{ children?: ReactNode }>(body) && !!body.props.children;
+
   const title = text('title') ?? fail('"title" is missing');
   const youtube = text('youtube');
 
@@ -84,6 +89,7 @@ function openEntry(section: 'art' | 'coding', slug: string) {
     number,
     flag,
     media,
+    mediaPath,
     list,
     // fields that art and coding entries share
     shared: {
@@ -104,8 +110,7 @@ function openEntry(section: 'art' | 'coding', slug: string) {
     },
     uses: list('uses'),
     pics: pairs('pics')?.map(([name, caption]) => [mediaPath(name), caption]),
-    // called rather than written as <Content />, so routes.ts can read the text inside
-    children: <div className="entry-text">{Content({})}</div>,
+    children: hasBody ? <div className="entry-text">{body}</div> : undefined,
     // call this last. it catches typos like "titel"
     done() {
       const unknown = Object.keys(details).filter((key) => !used.has(key));
@@ -114,8 +119,9 @@ function openEntry(section: 'art' | 'coding', slug: string) {
   };
 }
 
-// 2025-11-23 -> Nov 23, 2025
+// 2025-11-23 -> Nov 23, 2025. anything else is shown the way it's written
 function formatDate(date: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
   return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
@@ -124,15 +130,17 @@ function formatDate(date: string) {
   });
 }
 
-export function artEntry(slug: string): ArtProject {
-  const entry = openEntry('art', slug);
+// a project shown as an ArtCard
+function cardEntry(section: 'art' | 'coding', slug: string): ArtProject {
+  const entry = openEntry(section, slug);
   const date = entry.text('date');
-  if (date && !(/^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(Date.parse(date)))) {
-    entry.fail('"date" should look like 2025-11-23');
+  if (date && /^\d{4}-/.test(date) && isNaN(Date.parse(date))) {
+    entry.fail(`"date" isn't a real date: ${date}`);
   }
 
   const project: ArtProject = {
     ...entry.shared,
+    imgs: entry.list('imgs')?.map(entry.mediaPath),
     youtubeAspect: entry.text('youtubeAspect'),
     thumb: entry.media('thumb'),
     software: entry.uses,
@@ -145,6 +153,9 @@ export function artEntry(slug: string): ArtProject {
   entry.done();
   return project;
 }
+
+export const artEntry = (slug: string) => cardEntry('art', slug);
+export const otherCodingEntry = (slug: string) => cardEntry('coding', slug);
 
 export function codingEntry(slug: string): CodingProject {
   const entry = openEntry('coding', slug);

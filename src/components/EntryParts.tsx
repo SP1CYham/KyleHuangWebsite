@@ -14,10 +14,19 @@ export function EntryLink({ href = '', children }: ComponentProps<'a'>) {
 }
 
 // tiny text: <Footnote>*technically...</Footnote>
-export function Footnote({ children }: { children: ReactNode }) {
+// "attached" leaves out the empty line above it
+export function Footnote({
+  size = 7,
+  attached = false,
+  children,
+}: {
+  size?: number;
+  attached?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className="[&_p]:inline">
-      <i className="text-[7px]">{children}</i>
+    <div className={`[&_p]:inline ${attached ? 'mt-0!' : ''}`}>
+      <i style={{ fontSize: size }}>{children}</i>
     </div>
   );
 }
