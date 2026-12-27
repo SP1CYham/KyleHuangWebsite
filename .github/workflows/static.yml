@@ -1,4 +1,4 @@
-# Build the Vite app and deploy it to GitHub Pages
+# Build the Next.js app and deploy it to GitHub Pages
 name: Deploy static content to Pages
 
 on:
@@ -41,7 +41,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'dist'
+          path: 'out'
 
   deploy:
     environment:

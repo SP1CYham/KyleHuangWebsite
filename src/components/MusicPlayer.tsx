@@ -1,12 +1,14 @@
+'use client';
+
 import { useState, useRef, useEffect, useMemo, useContext } from 'react';
 import { FaPlay, FaPause } from 'react-icons/fa6';
 
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
 
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 
-interface MusicPlayerProps {
+export interface MusicPlayerProps {
   title?: string;
   src?: string; // path to an audio file in /public. omit for a silent demo
   duration?: number; // fallback length (seconds), used only when there's no real audio
@@ -19,6 +21,20 @@ function formatTime(t: number) {
   const m = Math.floor(t / 60);
   const s = Math.floor(t % 60);
   return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+// 0–1, always the same for the same track and bar
+function pseudoRandom(seed: string, index: number) {
+  let h = 2166136261;
+  for (const char of `${seed}:${index}`) h = Math.imul(h ^ char.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+}
+
+// phones only have room for 2 out of every 5 bars, so these are the ones to keep
+function showOnPhone(index: number) {
+  return index % 5 === 0 || index % 5 === 3;
 }
 
 export default function MusicPlayer({
@@ -35,13 +51,13 @@ export default function MusicPlayer({
   const rafRef = useRef<number | null>(null);
   const lastTs = useRef<number | null>(null);
 
-  const { mobile, muted, darkMode } = useContext(AppContext)!;
-  const waveBars = mobile ? Math.round(bars / 2.5) : bars;
+  const { muted, darkMode } = useContext(AppContext)!;
 
-  // stable fake waveform: heights in 0.15–1, only regenerated if the bar count changes
+  // stable fake waveform: heights in 0.15–1, only regenerated if the bar count changes.
+  // not Math.random(), since the built page and the browser have to draw the same bars
   const waveform = useMemo(
-    () => Array.from({ length: waveBars }, () => 0.15 + Math.random() * 0.85),
-    [waveBars],
+    () => Array.from({ length: bars }, (_, i) => 0.15 + pseudoRandom(title, i) * 0.85),
+    [title, bars],
   );
 
   const progress = total > 0 ? Math.min(current / total, 1) : 0;
@@ -53,6 +69,13 @@ export default function MusicPlayer({
     if (playing) el.play().catch(() => setPlaying(false));
     else el.pause();
   }, [playing]);
+
+  // on a direct visit (or with cached audio) the metadata can load before this mounts,
+  // in which case onLoadedMetadata never reaches us, so read the length here too
+  useEffect(() => {
+    const el = audioRef.current;
+    if (el && el.readyState >= HTMLMediaElement.HAVE_METADATA) setTotal(el.duration);
+  }, []);
 
   // keep the native <audio> in sync with the global mute (set the property directly,
   // since React doesn't reliably reflect the `muted` attribute onto the element)
@@ -143,8 +166,8 @@ export default function MusicPlayer({
             <div
               key={i}
               className={`min-w-0 flex-1 rounded-full transition-colors duration-150 ${
-                i / waveBars < progress ? 'bg-midtone' : 'bg-accent/70'
-              }`}
+                i / bars < progress ? 'bg-midtone' : 'bg-accent/70'
+              } ${showOnPhone(i) ? '' : 'phone:hidden'}`}
               style={{ height: `${h * 100}%` }}
             />
           ))}

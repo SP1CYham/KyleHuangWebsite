@@ -1,6 +1,8 @@
-import { useState, useContext } from 'react';
+'use client';
+
+import { useState, useContext, type CSSProperties } from 'react';
 import Imag from './Imag';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 import asset from '../asset';
 
@@ -46,13 +48,13 @@ export default function Carousel({
     moveSfx.play();
   }
 
-  const { mobile, darkMode } = useContext(AppContext)!;
-  const widthButton = mobile ? h / 2 : h;
+  const { darkMode } = useContext(AppContext)!;
+  const buttonRadius = 'calc(var(--button-width) / 2)';
 
   return (
     <div
-      className={`bg-accent2 flex min-w-0 items-center border-2 border-white`}
-      style={{ height: `${h}px`, borderRadius: `${widthButton / 2}px` }}
+      className="bg-accent2 phone:[--button-width:calc(var(--h)/2)] flex min-w-0 items-center border-2 border-white [--button-width:var(--h)]"
+      style={{ '--h': `${h}px`, height: `${h}px`, borderRadius: buttonRadius } as CSSProperties}
     >
       {!locked && (
         <button
@@ -64,8 +66,8 @@ export default function Carousel({
             margin: 0,
             height: `${h}px`,
             borderLeft: 0,
-            borderRadius: `${widthButton / 2}px 0 0 ${widthButton / 2}px`,
-            width: `${widthButton}px`,
+            borderRadius: `${buttonRadius} 0 0 ${buttonRadius}`,
+            width: 'var(--button-width)',
             textAlign: 'center',
             backgroundColor: !canGoLeft
               ? `${darkMode ? 'var(--color-black)' : 'var(--color-accent2-light)'}`
@@ -128,8 +130,8 @@ export default function Carousel({
             margin: 0,
             height: `${h}px`,
             borderRight: 0,
-            borderRadius: `0 ${widthButton / 2}px ${widthButton / 2}px 0`,
-            width: `${widthButton}px`,
+            borderRadius: `0 ${buttonRadius} ${buttonRadius} 0`,
+            width: 'var(--button-width)',
             textAlign: 'center',
             backgroundColor: !canGoRight
               ? `${darkMode ? 'var(--color-black)' : 'var(--color-accent2-light)'}`

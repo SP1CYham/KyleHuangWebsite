@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import NoiseGrad from './NoiseGrad';
 
 //icons
@@ -38,7 +38,7 @@ function iconFunc(num = 1) {
 
 function icon(to = '', index = 1) {
   return (
-    <Link target="_blank" to={to} className="mx-2 align-middle">
+    <Link target="_blank" href={to} className="mx-2 align-middle">
       {iconFunc(index)}
     </Link>
   );

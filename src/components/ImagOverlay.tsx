@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useContext, createContext, type ReactNode } from 'react';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';

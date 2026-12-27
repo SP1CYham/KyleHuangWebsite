@@ -1,5 +1,7 @@
+'use client';
+
 import { useContext, useState, useEffect } from 'react';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import NoiseGrad from '../components/NoiseGrad';
 import asset from '../asset';
 import { useOverlay } from '../components/ImagOverlay';
@@ -28,7 +30,7 @@ const flashSfx = new Howl({
 });
 
 export default function LightMode() {
-  const { darkMode, toggleDarkMode, mobile, machine, toggleMachine } = useContext(AppContext)!;
+  const { darkMode, toggleDarkMode, machine, toggleMachine } = useContext(AppContext)!;
 
   const [progress, setProgress] = useState(darkMode ? 0 : 1);
   function addProgress() {
@@ -107,7 +109,7 @@ export default function LightMode() {
         >
           <div className="flex-1">
             <div
-              className={`${mobile ? 'mt-5 text-4xl sm:mt-10' : 'my-5 text-8xl'} ${darkMode ? 'text-shadow text-shadow-[0px_4px_0px_var(--color-black)]' : 'text-white text-shadow-[0px_4px_0px_var(--color-cyan-800)]'} align-center line-clamp-1 inline-block w-full truncate text-center font-[Impact]`}
+              className={`phone:mb-0 phone:text-4xl phone:sm:mt-10 my-5 text-8xl ${darkMode ? 'text-shadow text-shadow-[0px_4px_0px_var(--color-black)]' : 'text-white text-shadow-[0px_4px_0px_var(--color-cyan-800)]'} align-center line-clamp-1 inline-block w-full truncate text-center font-[Impact]`}
             >
               LIGHT MODE
             </div>

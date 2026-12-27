@@ -1,19 +1,21 @@
+'use client';
+
 import { type ReactNode } from 'react';
-import { useState, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import Link from 'next/link';
 
 import Card from './Card';
 import Carousel from './Carousel';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
 import { Itchio } from './ProjectCard';
-import { AppContext } from '../App';
 import { Howl } from 'howler';
 
 //icons
 import { TbKeyframes } from 'react-icons/tb';
 import { IoMdTime } from 'react-icons/io';
 import { MdDateRange } from 'react-icons/md';
+import { FaLink } from 'react-icons/fa6';
 
 const expandSfx = new Howl({
   src: [asset('/assets/sfx/expand.mp3')],
@@ -44,7 +46,7 @@ function ArtInfo(info = '', value = '', icon = 0) {
   );
 }
 
-interface ArtCardProps {
+export interface ArtCardProps {
   title: string;
   img?: string;
   imgs?: string[];
@@ -63,6 +65,8 @@ interface ArtCardProps {
   wipsNum?: number;
   wips?: string[][];
   wipsPath?: string;
+  to?: string; //link to this card's own page
+  defaultOpen?: boolean;
 }
 
 export default function ArtCard({
@@ -84,11 +88,24 @@ export default function ArtCard({
   wipsNum = 3,
   wips,
   wipsPath = '',
+  to,
+  defaultOpen = false,
 }: ArtCardProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [itchOpen, setItchOpen] = useState(false);
 
-  const { mobile } = useContext(AppContext)!;
+  const heading = to ? (
+    // inline styles because the global `a` styles in index.css override tailwind classes
+    <Link
+      href={to}
+      scroll={false}
+      style={{ color: 'inherit', fontWeight: 'inherit', textDecoration: 'none' }}
+    >
+      {title} <FaLink className="text-midtone inline h-4 w-4" aria-hidden />
+    </Link>
+  ) : (
+    title
+  );
 
   function addPath(wipsVar: string[][]) {
     if (wipsVar == null) return [];
@@ -115,7 +132,7 @@ export default function ArtCard({
             <h2
               className={`-mt-2 mb-1 transition-all duration-200 ease-in-out ${open ? 'h-auto opacity-100 md:h-0 md:opacity-0' : 'h-auto opacity-100'}`}
             >
-              {title}
+              {heading}
             </h2>
             {img && (
               <>
@@ -164,16 +181,16 @@ export default function ArtCard({
 
             {itchio && (
               <>
-                {!mobile && (
-                  <button
-                    onClick={() => setItchOpen(!itchOpen)}
-                    className="h-20 text-2xl font-black"
-                  >
-                    {itchOpen ? 'close game' : 'load game!'}
-                  </button>
-                )}
-                {(itchOpen || mobile) &&
-                  Itchio({ title, itchio, itchioEmbed, itchioEmbedMobile, mobile })}
+                <button
+                  onClick={() => setItchOpen(!itchOpen)}
+                  className="phone:hidden h-20 text-2xl font-black"
+                >
+                  {itchOpen ? 'close game' : 'load game!'}
+                </button>
+                {/* phones always show the itch.io widget, since the game won't run there */}
+                <div className={itchOpen ? 'contents' : 'phone:contents hidden'}>
+                  {Itchio({ title, itchio, itchioEmbed, itchioEmbedMobile, game: itchOpen })}
+                </div>
               </>
             )}
             {children !== null && (
@@ -219,9 +236,9 @@ export default function ArtCard({
             xtraOpacity={50}
           >
             <h2 className="mb-2 hidden shrink-0 truncate text-balance wrap-anywhere md:block">
-              {title}
+              {heading}
             </h2>
-            <p className="mb-4 min-h-12 shrink-0 place-content-center">{children}</p>
+            <div className="mb-4 min-h-12 shrink-0 place-content-center">{children}</div>
 
             <div className="flex flex-col sm:flex-row md:flex-col">
               <div className="flex-1">
@@ -248,7 +265,7 @@ export default function ArtCard({
               <div className="">
                 {links.map((link, index) => (
                   <div className="text-center" key={index}>
-                    <Link to={link[0].toString()} replace target="_blank">
+                    <Link href={link[0].toString()} replace target="_blank">
                       <button>{link[1].toString()}</button>
                     </Link>
                   </div>

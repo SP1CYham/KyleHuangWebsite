@@ -1,14 +1,17 @@
-import { useContext } from 'react';
+'use client';
+
+import { Fragment, useContext } from 'react';
+import Link from 'next/link';
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
-import { AppContext } from '../App';
+import { AppContext } from '../AppShell';
 import { Howl } from 'howler';
 
 interface categoryProps {
   title: string;
   text: string;
   img: string;
-  onClick?: () => void;
+  to: string;
   flex: number;
 }
 
@@ -16,19 +19,23 @@ const leverUpSfx = new Howl({
   src: [asset('/assets/sfx/leverUp.ogg')],
 });
 
-export function CategoryCard({ title, text, img, onClick, flex = 1 }: categoryProps) {
+export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) {
   const { darkMode } = useContext(AppContext)!;
 
-  function click() {
-    onClick?.();
-    leverUpSfx.play();
-  }
-
   return (
-    <div
-      className={`bg-accent2 group relative h-full min-w-0 overflow-hidden rounded-3xl transition-all duration-300 hover:cursor-pointer ${darkMode ? 'hover:bg-accent active:bg-white' : 'hover:bg-dark active:bg-black'}`}
-      style={{ flex }}
-      onClick={click}
+    <Link
+      href={to}
+      scroll={false} // the art and coding pages scroll themselves
+      className={`bg-accent2 group relative h-60 min-w-0 overflow-hidden rounded-3xl transition-all duration-300 hover:cursor-pointer ${darkMode ? 'hover:bg-accent active:bg-white' : 'hover:bg-dark active:bg-black'}`}
+      // inline because the global `a` styles in index.css override tailwind classes
+      style={{
+        flex,
+        color: 'inherit',
+        fontWeight: 'inherit',
+        textDecoration: 'none',
+        transition: 'all 300ms',
+      }}
+      onClick={() => leverUpSfx.play()}
     >
       <img
         src={asset(img)}
@@ -65,8 +72,23 @@ export function CategoryCard({ title, text, img, onClick, flex = 1 }: categoryPr
           </NoiseGrad>
         </NoiseGrad>
       </div>
-    </div>
+    </Link>
   );
+}
+
+// which tiles end a row, if a row is full once its tiles' flex adds up to max
+function rowEnds(categories: categoryProps[], max: number) {
+  const ends = new Set([categories.length - 1]);
+  let rowFlex = 0;
+
+  categories.forEach((category, index) => {
+    rowFlex += category.flex;
+    if (rowFlex >= max) {
+      ends.add(index);
+      rowFlex = 0;
+    }
+  });
+  return ends;
 }
 
 export default function Category({
@@ -76,47 +98,18 @@ export default function Category({
   categoryArray: categoryProps[];
   overrideMax?: number | null;
 }) {
-  const { mobile } = useContext(AppContext)!;
-  function findMaxCat() {
-    console.log(mobile + ' is mobile');
-    if (!mobile) return overrideMax ? overrideMax : 4;
-    else return 2;
-  }
-
-  const allCategories: categoryProps[][] = [];
-  let currentRow: categoryProps[] = [];
-  let currentFlex = 0;
-
-  categoryArray.forEach((category) => {
-    currentFlex += category.flex;
-    currentRow.push(category);
-    if (currentFlex >= findMaxCat()) {
-      allCategories.push(currentRow);
-      currentRow = [];
-      currentFlex = 0;
-    }
-  });
-
-  //flush remaining items
-  if (currentRow.length > 0) {
-    allCategories.push(currentRow);
-  }
+  // phones fit fewer tiles in a row, so each screen size gets its own line breaks
+  const desktopBreaks = rowEnds(categoryArray, overrideMax ?? 4);
+  const phoneBreaks = rowEnds(categoryArray, 2);
 
   return (
-    <div className="flex flex-col gap-3">
-      {allCategories.map((row, rowIndex) => (
-        <div key={rowIndex} className="mb-3 flex h-60 gap-3">
-          {row.map((category, catIndex) => (
-            <CategoryCard
-              key={catIndex}
-              title={category.title}
-              text={category.text}
-              img={category.img}
-              onClick={category.onClick}
-              flex={category.flex}
-            />
-          ))}
-        </div>
+    <div className="flex flex-wrap gap-3">
+      {categoryArray.map((category, index) => (
+        <Fragment key={category.to}>
+          <CategoryCard {...category} />
+          {desktopBreaks.has(index) && <div className="phone:hidden basis-full" />}
+          {phoneBreaks.has(index) && <div className="phone:block hidden basis-full" />}
+        </Fragment>
       ))}
     </div>
   );

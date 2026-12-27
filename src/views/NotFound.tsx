@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 export default function NotFound() {
   return (
@@ -10,7 +10,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-4 flex justify-center align-middle">
-          <Link to="/" className="">
+          <Link href="/" className="">
             <button>get me back home!</button>
           </Link>
         </div>

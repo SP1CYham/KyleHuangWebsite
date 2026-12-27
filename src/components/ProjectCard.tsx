@@ -1,13 +1,14 @@
-import { useContext, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+'use client';
+
+import { type ReactNode } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Base from '../Base';
 import HeaderGraphic from './HeaderGraphic';
 import NoiseGrad from './NoiseGrad';
 import Card from './Card';
 import Imag from './Imag';
 import asset from '../asset';
-import { CategoryContext } from '../pages/Coding';
-import { AppContext } from '../App';
 import { Howl } from 'howler';
 
 export function Itchio({
@@ -16,7 +17,7 @@ export function Itchio({
   itchioEmbed = null, //just the number
   itchioEmbedMobile = null, //just the number
   overrideEmbed = null,
-  mobile,
+  game = true,
   itchAspect = 16 / 9,
 }: {
   title: string;
@@ -24,7 +25,7 @@ export function Itchio({
   itchioEmbed?: number | null;
   itchioEmbedMobile?: number | null;
   overrideEmbed?: string | null;
-  mobile: boolean;
+  game?: boolean; //false to leave out the playable version
   itchAspect?: number;
 }) {
   const bgColor = '2629BD';
@@ -43,34 +44,57 @@ export function Itchio({
       {/* steam embed or other stuff */}
       {overrideEmbed && <iframe src={overrideEmbed} className="h-fit min-h-50 w-full"></iframe>}
 
+      {/* both are lazy, so whichever one is hidden never loads */}
+
       {/* desktop (game embed) */}
-      {itchio && !mobile && itchioEmbed !== null && (
+      {itchio && game && itchioEmbed !== null && (
         <iframe
           src={'https://itch.io/embed-upload/' + itchioEmbed + extraStringGame}
           title={`${title} on itch.io`}
-          className="h-auto w-full rounded-2xl border-2 border-white"
+          loading="lazy"
+          className="phone:hidden h-auto w-full rounded-2xl border-2 border-white"
           color="var(--color-accent2)"
           style={{
             aspectRatio: itchAspect,
           }}
-        >
-          <a href={itchio}>Play {title} on itch.io</a>
-        </iframe>
+        ></iframe>
       )}
 
       {/* mobile (widget embed) */}
-      {itchio && (mobile || itchioEmbed === null) && itchioEmbedMobile !== null && (
+      {itchio && itchioEmbedMobile !== null && (
         <iframe
           src={widget}
           title={`${title} on itch.io`}
-          className="h-auto w-full rounded-2xl border-2 border-white"
+          loading="lazy"
+          className={`${itchioEmbed === null ? '' : 'phone:block hidden'} h-auto w-full rounded-2xl border-2 border-white`}
           color="var(--color-accent2)"
-        >
-          <a href={itchio}>Play {title} on itch.io</a>
-        </iframe>
+        ></iframe>
       )}
     </div>
   );
+}
+
+export interface ProjectCardProps {
+  titleImg?: string | null;
+  title: string;
+  titleShadow?: string | null;
+  pixel?: boolean;
+  video?: string;
+  videoLoop?: boolean;
+  imgMinusHeight?: number;
+  tagline?: string;
+  img?: string;
+  youtube?: string;
+  itchio?: string;
+  itchioEmbed?: number | null;
+  itchioEmbedMobile?: number | null;
+  itchAspect?: number;
+  overrideEmbed?: string | null;
+  children: ReactNode;
+  uses?: string[];
+  ss?: string[][];
+  ssPath?: string;
+  links?: string[][];
 }
 
 export default function ProjectCard({
@@ -94,30 +118,8 @@ export default function ProjectCard({
   ss = [],
   ssPath = '/',
   links = [],
-}: {
-  titleImg?: string | null;
-  title: string;
-  titleShadow?: string | null;
-  pixel?: boolean;
-  video?: string;
-  videoLoop?: boolean;
-  imgMinusHeight?: number;
-  tagline?: string;
-  img?: string;
-  youtube?: string;
-  itchio?: string;
-  itchioEmbed?: number | null;
-  itchioEmbedMobile?: number | null;
-  itchAspect?: number;
-  overrideEmbed?: string | null;
-  children: ReactNode;
-  uses?: string[];
-  ss?: string[][];
-  ssPath?: string;
-  links?: string[][];
-}) {
-  const { resetProjIndex } = useContext(CategoryContext)!;
-  const { mobile } = useContext(AppContext)!;
+}: ProjectCardProps) {
+  const router = useRouter();
 
   const expandSfx = new Howl({
     src: [asset('/assets/sfx/expand.mp3')],
@@ -125,7 +127,7 @@ export default function ProjectCard({
 
   function closeProject() {
     expandSfx.play();
-    resetProjIndex();
+    router.push('/coding', { scroll: false }); // that page scrolls itself
   }
 
   return (
@@ -175,7 +177,6 @@ export default function ProjectCard({
               itchioEmbed,
               itchioEmbedMobile,
               overrideEmbed,
-              mobile,
               itchAspect,
             })}
 
@@ -192,7 +193,7 @@ export default function ProjectCard({
               {links.length !== 0 && <h2 className="mt-6">Links!</h2>}
               {links.map((link, index) => (
                 <Link
-                  to={link[0].toString()}
+                  href={link[0].toString()}
                   replace
                   target="_blank"
                   key={index}
@@ -204,7 +205,7 @@ export default function ProjectCard({
             </div>
 
             {/*right part */}
-            <div className="bg-accent2 flex flex-1 items-center justify-center rounded-2xl border-2 border-white md:mb-8 md:flex-col md:justify-start md:gap-2">
+            <div className="bg-accent2 phone:[--shot-height:75px] flex flex-1 items-center justify-center rounded-2xl border-2 border-white [--shot-height:125px] md:mb-8 md:flex-col md:justify-start md:gap-2">
               <div className="hidden pt-2 text-center leading-4 font-bold md:block">
                 Screenshots
                 <br />& WIPS:
@@ -216,7 +217,7 @@ export default function ProjectCard({
                     desc={link[1]}
                     className="flex-1"
                     imgClassName="object-contain px-4 hover:px-4 md:px-0 md:max-w-50"
-                    h={mobile ? 75 : 125}
+                    h="var(--shot-height)"
                   ></Imag>
                 </div>
               ))}
