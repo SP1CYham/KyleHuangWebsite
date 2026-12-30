@@ -16,11 +16,8 @@ const pullSfx = new Howl({
   src: [asset('/assets/sfx/pull.ogg')],
   volume: 0.5,
 });
-const switchOnSfx = new Howl({
-  src: [asset('/assets/sfx/leverDown.ogg')],
-});
-const switchOffSfx = new Howl({
-  src: [asset('/assets/sfx/leverUp.ogg')],
+const clackSfx = new Howl({
+  src: [asset('/assets/sfx/clack.mp3')],
 });
 const setupSfx = new Howl({
   src: [asset('/assets/sfx/setupLights.mp3')],
@@ -41,7 +38,7 @@ export default function LightMode() {
         turnOn();
         setupSfx.play();
       }, 300);
-      switchOnSfx.play();
+      clackSfx.play();
     } else {
       pullSfx.play();
     }
@@ -135,7 +132,7 @@ export default function LightMode() {
                   ? () => {
                       if (!canInteract) return;
                       toggleDarkMode();
-                      darkMode ? switchOnSfx.play() : switchOffSfx.play();
+                      clackSfx.play();
                       progress >= 1 ? setProgress(0) : setProgress(1);
                     }
                   : () => {

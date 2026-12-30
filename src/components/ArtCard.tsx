@@ -23,6 +23,9 @@ const expandSfx = new Howl({
 const contractSfx = new Howl({
   src: [asset('/assets/sfx/contract.mp3')],
 });
+const clackSfx = new Howl({
+  src: [asset('/assets/sfx/clack.mp3')],
+});
 
 function iconFunc(num = 1) {
   switch (num) {
@@ -100,6 +103,7 @@ export default function ArtCard({
       href={to}
       scroll={false}
       style={{ color: 'inherit', fontWeight: 'inherit', textDecoration: 'none' }}
+      onClick={() => clackSfx.play()}
     >
       {title} <FaLink className="text-midtone inline h-4 w-4" aria-hidden />
     </Link>

@@ -107,6 +107,6 @@ export const pages: Page[] = [
       description: c.tile.text,
       image: c.tile.img,
     },
-    ...c.projects.map((p) => artPage('/art', p, c.tile)),
+    ...(c.noPages ? [] : c.projects.map((p) => artPage('/art', p, c.tile))),
   ]),
 ];

@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 
+import { artCategories } from './data/art';
 import { entryPaths } from './data/entries';
 import { pages, type Page } from './data/routes';
 
@@ -16,7 +17,12 @@ function checkPages() {
   if (duplicates.length > 0) {
     throw new Error(`these slugs are used more than once: ${duplicates.join(', ')}`);
   }
-  const unlisted = entryPaths.filter((entry) => !paths.includes(entry.path));
+  // projects without their own page still count as listed
+  const pageless = artCategories
+    .filter((c) => c.noPages)
+    .flatMap((c) => c.projects.map((p) => `/art/${p.slug}`));
+  const listed = [...paths, ...pageless];
+  const unlisted = entryPaths.filter((entry) => !listed.includes(entry.path));
   if (unlisted.length > 0) {
     const names = unlisted.map((entry) => entry.file).join(', ');
     throw new Error(`add these to data/art.tsx or data/coding.tsx: ${names}`);

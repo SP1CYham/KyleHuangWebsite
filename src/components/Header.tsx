@@ -25,6 +25,10 @@ import { FaMoon } from 'react-icons/fa6';
 import { HiVolumeUp } from 'react-icons/hi';
 import { HiVolumeOff } from 'react-icons/hi';
 
+const clickSfx = new Howl({
+  src: [asset('/assets/sfx/click.mp3')],
+});
+
 function Icon({ index, className }: { index?: number; className: string }) {
   switch (index) {
     case 0:
@@ -53,10 +57,6 @@ function NavItem({
   const pathname = usePathname();
   // project pages count as part of their section, e.g. /art/sherma lights up "art"
   const active = pathname === to || (to !== '/' && pathname.startsWith(to + '/'));
-
-  const clickSfx = new Howl({
-    src: [asset('/assets/sfx/click.mp3')],
-  });
 
   const desktopString =
     'bg-accent group-hover:bg-midtone group-active:bg-light m-1 -mb-2 line-clamp-1 inline-block cursor-default rounded-2xl border-2 border-white px-2 py-1 font-normal text-nowrap text-white transition-all group-hover:px-3 group-hover:font-bold';
@@ -138,7 +138,7 @@ function Header() {
                 className="group mr-3 flex min-w-fit items-center gap-3"
                 href="/"
                 style={{ textDecoration: 'none' }}
-
+                onClick={() => clickSfx.play()}
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
               >
@@ -159,7 +159,11 @@ function Header() {
               </nav>
 
               <div className="-mr-0.75 flex h-auto w-full flex-1 flex-row">
-                <Link className="group mt-1 mr-2 ml-auto" href="/light-mode">
+                <Link
+                  className="group mt-1 mr-2 ml-auto"
+                  href="/light-mode"
+                  onClick={() => clickSfx.play()}
+                >
                   {darkMode ? (
                     <IoSunny className="text-midtone h-7 w-7 text-center group-hover:text-white" />
                   ) : (
@@ -169,7 +173,10 @@ function Header() {
 
                 <div
                   className="group mt-1 mr-2 hover:cursor-pointer"
-                  onClick={toggleMute}
+                  onClick={() => {
+                    clickSfx.play();
+                    toggleMute();
+                  }}
                   role="button"
                   aria-label={muted ? 'unmute' : 'mute'}
                 >

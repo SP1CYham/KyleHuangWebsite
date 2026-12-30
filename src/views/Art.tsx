@@ -29,7 +29,7 @@ function CategorySection({ category }: { category: ArtCategory }) {
         <MusicPlayer key={track.src} {...track} />
       ))}
       {category.projects.map(({ slug, ...project }) => (
-        <ArtCard key={slug} {...project} to={`/art/${slug}`} />
+        <ArtCard key={slug} {...project} to={category.noPages ? undefined : `/art/${slug}`} />
       ))}
     </>
   );

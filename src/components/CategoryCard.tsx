@@ -15,8 +15,8 @@ interface categoryProps {
   flex: number;
 }
 
-const leverUpSfx = new Howl({
-  src: [asset('/assets/sfx/leverUp.ogg')],
+const clackSfx = new Howl({
+  src: [asset('/assets/sfx/clack.mp3')],
 });
 
 export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) {
@@ -35,7 +35,7 @@ export function CategoryCard({ title, text, img, to, flex = 1 }: categoryProps) 
         textDecoration: 'none',
         transition: 'all 300ms',
       }}
-      onClick={() => leverUpSfx.play()}
+      onClick={() => clackSfx.play()}
     >
       <img
         src={asset(img)}

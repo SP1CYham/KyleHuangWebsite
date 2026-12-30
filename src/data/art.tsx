@@ -6,7 +6,8 @@ import { type MusicPlayerProps } from '../components/MusicPlayer';
 import { artEntry } from './entries';
 
 // every slug here becomes a page at /art/<slug>. categories and projects share that space,
-// so a slug can only be used once in this file
+// so a slug can only be used once in this file. categories with noPages only get their own page,
+// their projects don't
 
 export interface ArtProject extends ArtCardProps {
   slug: string;
@@ -19,6 +20,7 @@ export interface ArtCategory {
   heading?: string;
   intro?: ReactNode;
   tracks?: MusicPlayerProps[];
+  noPages?: boolean; // the projects only show up on the category's page
   projects: ArtProject[];
 }
 
@@ -156,6 +158,7 @@ export const artCategories: ArtCategory[] = [
       { title: 'Woodlands Bathroom Simulator: Ram Bossfight', src: '/assets/music/fnaf boss.mp3' },
       { title: '36-Bar Blues', src: '/assets/music/victor1Midi.mp3' },
     ],
+    noPages: true,
     projects: [artEntry('buckshot-mobile-ost'), artEntry('co-motion-music')],
   },
 
