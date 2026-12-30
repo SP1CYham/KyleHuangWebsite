@@ -62,6 +62,15 @@ export default function LightMode() {
 
   const { show } = useOverlay();
 
+  // fetch every frame up front, so the first power-on doesn't flicker while they load
+  useEffect(() => {
+    for (let i = FIRST_FRAME; i <= LAST_FRAME; i++) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous'; // css masks are fetched this way, so the cache is shared
+      img.src = asset(frameBegin + String(i).padStart(2, '0') + '.webp');
+    }
+  }, []);
+
   useEffect(() => {
     if (!playing) return;
     if (animProg >= LAST_FRAME) {
@@ -90,7 +99,7 @@ export default function LightMode() {
 
   return (
     <>
-      <div className="flex min-h-[85vh] w-screen flex-col items-center justify-center">
+      <div className="flex min-h-[85vh] w-full flex-col items-center justify-center">
         <div
           className={`${machine || playing ? `${canInteract ? `${darkMode ? 'bg-shadow' : 'bg-white'}` : 'bg-white'}` : 'bg-transparent'} aspect-video w-[60%] max-w-130 object-contain`}
           style={{
@@ -120,12 +129,13 @@ export default function LightMode() {
             <div
               className={`${machine ? 'transition-all duration-150' : ''} ${darkMode ? 'border-accent2 to-accent2/50 from-shadow via-black' : 'to-accent2 border-accent2 from-white via-cyan-800'} my-auto aspect-square h-[80%] rounded-full border-t-3 bg-black bg-linear-to-t via-90% hover:cursor-pointer`}
               style={{ marginLeft: marginLeft(progress).toString() + '%' }}
+              data-particles="sparks"
               onClick={
                 machine
                   ? () => {
                       if (!canInteract) return;
                       toggleDarkMode();
-                      darkMode ? switchOffSfx.play() : switchOnSfx.play();
+                      darkMode ? switchOnSfx.play() : switchOffSfx.play();
                       progress >= 1 ? setProgress(0) : setProgress(1);
                     }
                   : () => {

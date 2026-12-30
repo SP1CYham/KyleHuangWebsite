@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import { OverlayProvider } from './components/ImagOverlay';
 
 import NoiseGrad from './components/NoiseGrad';
+import ClickParticles from './components/ClickParticles';
 
 interface ContextTypes {
   darkMode: boolean;
@@ -71,6 +72,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         toggleMute,
       }}
     >
+      <ClickParticles />
       <OverlayProvider>
         <div className="h-screen overflow-x-hidden" ref={scrollContainerRef}>
           <Header />
