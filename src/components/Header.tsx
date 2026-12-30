@@ -115,7 +115,7 @@ function Header() {
   const { darkMode, muted, toggleMute } = useContext(AppContext)!;
 
   return (
-    <div className="sticky top-0 z-10 w-screen items-center gap-0">
+    <div className="sticky top-0 z-10 w-full items-center gap-0">
       <dropdownCnxt.Provider value={{ dropdownFalse }}>
         <NoiseGrad
           direction="to top"
@@ -158,7 +158,7 @@ function Header() {
                 <NavItem to="/about" text="about" />
               </nav>
 
-              <div className="mr-3 flex h-auto w-full flex-1 flex-row">
+              <div className="-mr-0.75 flex h-auto w-full flex-1 flex-row">
                 <Link className="group mt-1 mr-2 ml-auto" href="/light-mode">
                   {darkMode ? (
                     <IoSunny className="text-midtone h-7 w-7 text-center group-hover:text-white" />

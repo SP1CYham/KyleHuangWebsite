@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import NoiseGrad from './NoiseGrad';
 
@@ -29,37 +30,44 @@ function iconFunc(num = 1) {
       return <FaRedditAlien className="h-6 w-6" />;
     case 7:
       return <IoLogoGithub className="h-6 w-6" />;
-    case 7:
-      return <IoLogoGithub className="h-6 w-6" />;
     case 8:
       return <FaItchIo className="h-6 w-6" />;
   }
 }
 
-function icon(to = '', index = 1) {
+// label is what screen readers say, and what shows when hovering the icon
+function icon(to = '', index = 1, label = '') {
   return (
-    <Link target="_blank" href={to} className="mx-2 align-middle">
+    <Link target="_blank" href={to} className="mx-2 align-middle" aria-label={label} title={label}>
       {iconFunc(index)}
     </Link>
   );
 }
 
+const noSubscribe = () => () => {};
+
 function Footer() {
+  const year = useSyncExternalStore(
+    noSubscribe,
+    () => new Date().getFullYear(),
+    () => null,
+  );
+
   return (
     <NoiseGrad
-      className="bg-shadow text-midtone flex w-screen flex-col p-4 md:flex-row"
+      className="bg-shadow text-midtone flex w-full flex-col p-4 md:flex-row"
       direction="to top"
       color="var(--color-accent2)"
       xtraOpacity={0}
       percent={50}
     >
       <div className="flex flex-row">
-        {icon('https://www.youtube.com/@SPICYham', 0) /*youtube*/}
-        {icon('https://www.instagram.com/sp1cy_ham', 1) /*insta*/}
-        {icon('https://discord.gg/MD26m85Qq5', 5) /*discord*/}
-        {icon('https://sp1cyham.itch.io/', 8) /*itchio*/}
-        {icon('https://github.com/SP1CYham', 2) /*github*/}
-        {icon('https://www.linkedin.com/in/kyle-huang-cs/', 3) /*linkedin*/}
+        {icon('https://www.youtube.com/@SPICYham', 0, 'YouTube') /*youtube*/}
+        {icon('https://www.instagram.com/sp1cy_ham', 1, 'Instagram') /*insta*/}
+        {icon('https://discord.gg/MD26m85Qq5', 5, 'Discord') /*discord*/}
+        {icon('https://sp1cyham.itch.io/', 8, 'itch.io') /*itchio*/}
+        {icon('https://github.com/SP1CYham', 2, 'GitHub') /*github*/}
+        {icon('https://www.linkedin.com/in/kyle-huang-cs/', 3, 'LinkedIn') /*linkedin*/}
       </div>
 
       {/*
@@ -68,9 +76,9 @@ function Footer() {
       {icon('https://www.reddit.com/user/BR0COL1/', 6) reddit}
       */}
 
-      <p className="mt-2 mr-5 ml-2 flex-1 md:mt-0 md:text-right">
+      <p className="mt-2 mr-2 ml-2 flex-1 md:mt-0 md:text-right">
         {' '}
-        kyle huang / spicyham studios 2026
+        kyle huang / spicyham studios {year}
       </p>
     </NoiseGrad>
   );
