@@ -179,6 +179,7 @@ export default function ArtCard({
                 className={`${open ? 'h-auto' : 'h-96'} w-full max-w-170 rounded-2xl`}
                 muted
                 autoPlay
+                playsInline
                 loop
               />
             )}

@@ -63,10 +63,10 @@ export const artCategories: ArtCategory[] = [
       img: '/assets/art/3D/translucent/transPhone.webp',
       flex: 2,
     },
-    heading: '3d art',
+    heading: '3D art',
     intro: (
       <>
-        renders and other 3d work.
+        renders and other 3D work.
         <br />
         made with blender!
       </>
@@ -89,7 +89,7 @@ export const artCategories: ArtCategory[] = [
       img: '/assets/art/2D/lostflock.webp',
       flex: 1,
     },
-    heading: '2d art',
+    heading: '2D art',
     intro: <>characters & backgrounds!</>,
     projects: [
       artEntry('late-drive-home'),

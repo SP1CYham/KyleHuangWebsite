@@ -77,6 +77,7 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
                     className="mx-auto h-auto max-h-[70vh] w-full max-w-full object-contain"
                     loop
                     autoPlay
+                    playsInline
                   />
                 )}
               </div>

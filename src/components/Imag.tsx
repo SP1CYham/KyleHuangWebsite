@@ -43,6 +43,7 @@ export default function Imag({
           style={h ? { height: h } : {}}
           loop
           autoPlay
+          playsInline
         ></video>
       )}
     </div>
