@@ -1,0 +1,65 @@
+---
+title: Snake Flies
+tagline: A fruit fly's brain plays Snake (Semifinalist at Hack the North 2026!)
+tileText: trains a fruit fly's brain to plays snake!
+tileImg: cBoard.webp
+folder: /assets/coding/snakeFlies
+titleImg: flyTitle.webp
+youtube: FRx5mDRLjss
+titleShadow: '#3E157080'
+uses:
+  [
+    Python,
+    PyTorch,
+    Fast API,
+    WebSockets,
+    React,
+    Typescript,
+    Three.js,
+    Vite,
+    MaleCNS Connectome,
+    Spiking Neural Simulation,
+    Hack the North 2026,
+  ]
+links:
+  github link: https://github.com/supershoop/fly-snake
+  devpost: https://devpost.com/software/fly-snake
+  demo video: youtube
+pics:
+  cBoard.webp: the fly playing snake, with its brain lighting up next to it!
+  cBrainView.webp: every dot is a real neuron's position. the lines are the circuits for chasing food, escaping, etc.
+  cLesionLab.webp: the lesion lab, where you can turn off parts of the fly's brain (sorry fly)
+  cSwarm.webp: 16 flies, 16 brains, 16 games of snake.
+  cPhone.webp: scan a qr code to teach the fly where to go from your phone!
+---
+
+**Snake Flies** is a simulation of a real fruit fly's brain playing Snake. It's not an AI pretending to be a fly, it's the actual wiring: around 165,000 neurons and 6 million connections, taken from a public map of a fly's brain called the MaleCNS connectome.
+
+My team of 4 made this at [Hack the North 2026,](https://hackthenorth.com/) and we placed as a semifinalist, landing in the top 16!
+
+The idea came from the Snake game on our hacker badges. Food triggers the neurons a fly uses to spot small objects, while walls and the snake's own body trigger the ones that detect something about to hit it. That signal runs through the entire brain, and the neurons that come out the other end decide if the snake goes left, right or straight.
+
+You can:
+
+- Watch the brain light up in 3D as it plays
+- Play with nothing trained at all, using only the fly's own steering and escape neurons
+- Train a small decoder on top of the brain (the brain itself never changes)
+- Teach the fly where to go from your phone by scanning a QR code
+- Run a swarm of 16 flies at once, or race against one yourself
+- Turn off specific neurons in the lesion lab and see what breaks
+
+With nothing trained, if you silence just 2 steering neurons, the fly barely eats, but wanders around and still dodges walls. If you silence the 2 escape neurons instead, it still goes for food, but crashes about 2.5x sooner. If you silence 2,000 random neurons, basically nothing happens. And if you scramble all of the wiring, it scores pretty much zero.
+
+Of course, we had our fair share of difficulties:
+
+- The laptop overheated and crashed in the middle of the hackathon. (the simulation now slows itself down when the GPU gets too hot)
+- The fly kept turning into its own body, because we were ignoring its escape neurons (which were firing the entire time)
+- Our trained decoder could also play through a scrambled brain, meaning our original test proved nothing. We had to rethink what we could actually claim
+- Venue wifi doesn't like phones talking to laptops, so the QR code needed its own public tunnel
+
+To be clear, everything you see is simulated, and not recorded from a real fly. It's also not even that good at Snake. But it's a fly brain! Playing Snake!! Awesome!!!!!
+
+<Footnote>
+  \*the 3D brain viewer is built on top of Mert Cobanov's open-source fly-connectome-template, and
+  the brain data is from FlyEM at HHMI Janelia and their collaborators. go check them out!
+</Footnote>

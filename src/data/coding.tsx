@@ -11,16 +11,20 @@ export interface CodingProject extends ProjectCardProps {
 
 export const codingProjects: CodingProject[] = [
   codingEntry('humptys-rise'),
-  codingEntry('exposure'),
+  codingEntry('fly-snake'),
   codingEntry('circuit-breaker'),
-  codingEntry('friend-compass'),
+  codingEntry('miwatch'),
   codingEntry('buckshot-mobile'),
-  codingEntry('taime'),
-  codingEntry('woodlands-bathroom-simulator'),
+  codingEntry('exposure'),
+  codingEntry('friend-compass'),
 ];
 
 // smaller projects, listed together at /coding/other
 export const otherCodingProjects: ArtProject[] = [
+  otherCodingEntry('woodlands-bathroom-simulator'),
+  otherCodingEntry('landform-generator'),
+  otherCodingEntry('return-to-pangea'),
+  otherCodingEntry('taime'),
   otherCodingEntry('cut-in-pairs'),
   otherCodingEntry('physics-project'),
   otherCodingEntry('shoyu-the-tofu'),

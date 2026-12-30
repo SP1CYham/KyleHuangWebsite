@@ -7,7 +7,7 @@ import asset from '../asset';
 import { Howl } from 'howler';
 
 const clickSfx = new Howl({
-  src: [asset('/assets/sfx/click.ogg')],
+  src: [asset('/assets/sfx/click.mp3')],
 });
 
 export default function About() {

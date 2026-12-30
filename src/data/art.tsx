@@ -104,13 +104,14 @@ export const artCategories: ArtCategory[] = [
     slug: 'promo',
     tile: {
       title: 'promo',
-      text: 'for highschool clubs and such',
+      text: 'for school clubs and such',
       img: '/assets/art/promo/asaTeaser.webp',
       flex: 1,
     },
     heading: 'promo',
-    intro: <>for highschool clubs and such.</>,
+    intro: <>for school clubs and such.</>,
     projects: [
+      artEntry('uw-data-science-club'),
       artEntry('pixel-art-workshop'),
       artEntry('samosa'),
       artEntry('kowloon-city'),

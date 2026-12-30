@@ -1,0 +1,54 @@
+---
+title: MIWatch
+tagline: catching heart attacks early (Canada-India AI Hackathon)
+tileText: Catching heart attacks early (Canada-India AI Hackathon)
+tileImg: cTrackBoard.webp
+folder: /assets/coding/miwatch
+titleImg: miwatchTitle.webp
+img: cTrackBoard.webp
+titleShadow: '#3E157080'
+uses:
+  [
+    React,
+    Typescript,
+    Vite,
+    Zustand,
+    Python,
+    Machine Learning,
+    Logistic Regression,
+    Health Data Nexus,
+    Cohere API,
+    Live Transcription,
+    Canada-India AI Hackathon,
+  ]
+links:
+  uwaterloo article: https://uwaterloo.ca/engineering/news/waterloo-excels-canada-india-ai-hackathon
+  government of canada article: https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-and-india-bring-together-students-to-build-ai-prototypes-in-health-care.html
+  the reel i'm in!: https://www.instagram.com/p/Dg75ANjO8Dv/
+pics:
+  cTrackBoard.webp: the track board! patients most at risk go to the top.
+  cChart.webp: mr. shah's chart, with his risk and what's causing it.
+  cCalendar.webp: a calendar of every patient's tests, so nothing gets forgotten.
+---
+
+**MIWatch** (MI as in myocardial infarction, a.k.a. a heart attack) is a tool for emergency rooms that flags heart attacks early, and helps doctors and nurses act on them in time.
+
+My team (team 7) built this for the Canada-India AI Hackathon, led by the University of Waterloo and hosted by Cohere in Toronto. 40 Waterloo students from Canada and India were split into 9 teams, and had 36 hours to build an AI prototype for hospitals, right in between final exams. Canada's AI minister and the foreign ministers of both countries even came to the closing!
+
+There were 2 challenges: predicting dangerous blood sugar drops, and catching early signs of a heart attack. Ours was heart attacks, which are surprisingly easy to miss when the patient doesn't have any chest pain. Our example patient, Mr. Shah, is short of breath and sweating, but denies having chest pain. On top of that, his kidney disease makes his blood test harder to read. In a busy ER, someone like him could easily slip through.
+
+MIWatch has:
+
+- A track board that ranks patients, with the most at risk at the top
+- A prediction model that shows what's raising or lowering a patient's risk
+- Live transcription that fills in the chart as the doctor talks. Every change quotes the exact words it came from, and can be undone
+- A calendar for the whole department, so follow-up tests don't get forgotten
+- Safety checks based on Canadian heart guidelines
+- Patient explanations translated to Hindi, Punjabi, French or English
+
+The prediction model was trained on 9,000 synthetic patients and runs entirely in the browser. We tried random forests and a bunch of other fancier models, but plain old logistic regression won out. Cohere's models handle the transcription, translation, summaries and scheduling, but never the risk score itself. You really don't want an LLM making up that number.
+
+<Footnote>
+  \*this is a prototype! all the patients are fake, it hasn't been clinically validated, and it
+  should not be used on real people. please go to a real doctor.
+</Footnote>

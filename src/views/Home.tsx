@@ -12,7 +12,7 @@ import Link from 'next/link';
 import asset from '../asset';
 import { Howl } from 'howler';
 
-const clickSfx = new Howl({ src: [asset('/assets/sfx/click.ogg')] });
+const clickSfx = new Howl({ src: [asset('/assets/sfx/click.mp3')] });
 const sayHiSfx = new Howl({ src: [asset('/assets/sfx/sayHi.mp3')], loop: true });
 
 export default function Home() {

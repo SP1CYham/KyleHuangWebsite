@@ -55,7 +55,7 @@ function NavItem({
   const active = pathname === to || (to !== '/' && pathname.startsWith(to + '/'));
 
   const clickSfx = new Howl({
-    src: [asset('/assets/sfx/click.ogg')],
+    src: [asset('/assets/sfx/click.mp3')],
   });
 
   const desktopString =
