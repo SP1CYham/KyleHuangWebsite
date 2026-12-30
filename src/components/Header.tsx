@@ -28,6 +28,9 @@ import { HiVolumeOff } from 'react-icons/hi';
 const clickSfx = new Howl({
   src: [asset('/assets/sfx/click.mp3')],
 });
+const clackSfx = new Howl({
+  src: [asset('/assets/sfx/clack.mp3')],
+});
 
 function Icon({ index, className }: { index?: number; className: string }) {
   switch (index) {
@@ -174,7 +177,7 @@ function Header() {
                 <div
                   className="group mt-1 mr-2 hover:cursor-pointer"
                   onClick={() => {
-                    clickSfx.play();
+                    if (muted) clackSfx.play(); // only when unmuting
                     toggleMute();
                   }}
                   role="button"

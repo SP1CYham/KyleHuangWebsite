@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useRef, useEffect, useMemo, useContext } from 'react';
+import { useState, useRef, useEffect, useContext } from 'react';
 import { FaPlay, FaPause } from 'react-icons/fa6';
 
 import NoiseGrad from './NoiseGrad';
 import asset from '../asset';
+import waveformData from '../data/waveforms.json';
 
 import { AppContext } from '../AppShell';
 
@@ -12,7 +13,6 @@ export interface MusicPlayerProps {
   title?: string;
   src?: string; // path to an audio file in /public. omit for a silent demo
   duration?: number; // fallback length (seconds), used only when there's no real audio
-  bars?: number; // number of waveform bars
 }
 
 // seconds -> "m:ss"
@@ -23,14 +23,11 @@ function formatTime(t: number) {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-// 0–1, always the same for the same track and bar
-function pseudoRandom(seed: string, index: number) {
-  let h = 2166136261;
-  for (const char of `${seed}:${index}`) h = Math.imul(h ^ char.charCodeAt(0), 16777619);
-  h = Math.imul(h ^ (h >>> 15), 2246822507);
-  h ^= h >>> 13;
-  return (h >>> 0) / 4294967296;
-}
+// loudness of each song over time, 0–1 per bar. made by scripts/waveforms.mjs
+const waveforms: Record<string, number[]> = waveformData;
+
+// a flat line, for when there's no audio to measure
+const flatWaveform: number[] = Array(100).fill(0);
 
 // phones only have room for 2 out of every 5 bars, so these are the ones to keep
 function showOnPhone(index: number) {
@@ -41,7 +38,6 @@ export default function MusicPlayer({
   title = 'untitled track',
   src,
   duration = 100,
-  bars = 100,
 }: MusicPlayerProps) {
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
@@ -53,13 +49,7 @@ export default function MusicPlayer({
 
   const { muted, darkMode } = useContext(AppContext)!;
 
-  // stable fake waveform: heights in 0.15–1, only regenerated if the bar count changes.
-  // not Math.random(), since the built page and the browser have to draw the same bars
-  const waveform = useMemo(
-    () => Array.from({ length: bars }, (_, i) => 0.15 + pseudoRandom(title, i) * 0.85),
-    [title, bars],
-  );
-
+  const waveform = (src && waveforms[src]) || flatWaveform;
   const progress = total > 0 ? Math.min(current / total, 1) : 0;
 
   // drive the real <audio> element from the play/pause state
@@ -166,9 +156,9 @@ export default function MusicPlayer({
             <div
               key={i}
               className={`min-w-0 flex-1 rounded-full transition-colors duration-150 ${
-                i / bars < progress ? 'bg-midtone' : 'bg-accent/70'
+                i / waveform.length < progress ? 'bg-midtone' : 'bg-accent/70'
               } ${showOnPhone(i) ? '' : 'phone:hidden'}`}
-              style={{ height: `${h * 100}%` }}
+              style={{ height: `${Math.max(h, 0.06) * 100}%` }}
             />
           ))}
         </div>

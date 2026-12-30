@@ -58,13 +58,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     setMuted((m) => !m);
   }
   useEffect(() => {
-    if (!muted) {
-      Howler.mute(false);
-      return;
-    }
-    // wait a moment so the mute button's own click is heard
-    const timer = setTimeout(() => Howler.mute(true), 300);
-    return () => clearTimeout(timer);
+    Howler.mute(muted);
   }, [muted]);
 
   return (
